@@ -427,9 +427,19 @@ footer p{font-size:11px;color:#283848;}
         <div style="text-align:center;margin-top:8px;font-size:11px;color:#94a3b8;">No payment required to begin</div>
       </div>
 
+      <!-- Plan selection banner — shown when ?plan= URL param is present -->
+      <div id="plan-selection-banner" style="display:none;margin:4px 0 10px;padding:10px 16px;background:rgba(0,200,240,0.09);border:1.5px solid rgba(56,217,245,0.45);border-radius:10px;text-align:center;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(0,160,200,0.9);margin-bottom:3px;">✓ You selected</div>
+        <div id="plan-banner-text" style="font-size:14px;font-weight:700;color:#07111f;"></div>
+        <div style="font-size:11px;color:#64748b;margin-top:3px;">Complete the workflow and your plan will be ready to activate.</div>
+      </div>
+
       <button class="btn-primary" id="btn-begin-certify" onclick="startCertify()" style="font-size:16px;padding:14px 36px;opacity:.45;cursor:not-allowed;" disabled>
         Begin Certification Workflow →
       </button>
+      <div id="begin-hint" style="margin-top:8px;padding:8px 14px;background:rgba(234,179,8,0.07);border:1px solid rgba(234,179,8,0.28);border-radius:8px;font-size:12px;color:#78350f;text-align:center;line-height:1.5;">
+        Fill in Company Name, Contact Name &amp; Email above — then confirm the CUI attestation at the top of this page.
+      </div>
       <p style="font-size:12px;color:var(--slate);margin-top:10px;">Estimated time: 60–90 minutes · Assessment free · Documents from $499</p>
       <div style="margin-top:12px;">
         <div style="display:inline-block;position:relative;">
@@ -3674,16 +3684,19 @@ function updateButtonHighlights(ctrlId, newStatus) {
 function cuiAckToggle(cb) {
   const btn = document.getElementById('btn-begin-certify');
   const adv = document.getElementById('cui-advisory');
+  const hint = document.getElementById('begin-hint');
   if(cb.checked) {
     btn.disabled = false;
     btn.style.opacity = '1';
     btn.style.cursor = 'pointer';
     adv.classList.add('acked');
+    if(hint) hint.style.display = 'none';
   } else {
     btn.disabled = true;
     btn.style.opacity = '.45';
     btn.style.cursor = 'not-allowed';
     adv.classList.remove('acked');
+    if(hint) hint.style.display = 'block';
   }
 }
 
@@ -3712,6 +3725,22 @@ function cuiAckToggle(cb) {
       if(cb) { cb.checked = true; cuiAckToggle(cb); }
       if(badge) badge.classList.add('show');
       if(rulesWrap) rulesWrap.style.display = 'none';
+    }
+
+    // Show plan selection banner if arriving from main site with ?plan= param
+    const PLAN_INFO = {
+      document: 'DOCUMENT — SSP + POA&M · $499 one-time',
+      defend:   'DEFEND — 14 Policy Templates · $299/yr',
+      bundle:   'BUNDLE — SSP + POA&M + Policies · $699 one-time (Best Value)',
+      redteam:  'AI RED TEAM — Penetration Test Simulation · $499 one-time',
+      sustain:  'SUSTAIN — Annual Compliance Plan · $2,400/yr'
+    };
+    const plan = params.get('plan');
+    if(plan && PLAN_INFO[plan]) {
+      const planBanner = document.getElementById('plan-selection-banner');
+      const planText = document.getElementById('plan-banner-text');
+      if(planBanner) planBanner.style.display = 'block';
+      if(planText) planText.textContent = PLAN_INFO[plan];
     }
 
     // Show welcome banner if arriving from ASSESS (ref=assess or score param present)
