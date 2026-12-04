@@ -314,6 +314,13 @@ footer p{font-size:11px;color:#283848;}
   <!-- SCREEN: INTRO -->
   <div class="screen active" id="screen-intro">
     <div class="intro-card">
+      <!-- Plan selection banner — shown when ?plan= URL param is present -->
+      <div id="plan-selection-banner" style="display:none;margin-bottom:16px;padding:12px 18px;background:linear-gradient(135deg,#003A52 0%,#005A7A 100%);border:1.5px solid rgba(56,217,245,0.6);border-radius:10px;text-align:center;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:rgba(56,217,245,0.85);margin-bottom:4px;">✓ You selected</div>
+        <div id="plan-banner-text" style="font-size:15px;font-weight:800;color:#ffffff;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.03em;"></div>
+        <div style="font-size:11px;color:#A8D8E8;margin-top:4px;">Complete the workflow and your plan will be ready to activate.</div>
+      </div>
+
       <!-- Welcome banner (shown when arriving from ASSESS via URL params) -->
       <div id="assess-welcome">
         <div class="welcome-icon">📊</div>
@@ -425,13 +432,6 @@ footer p{font-size:11px;color:#283848;}
           </div>
         </div>
         <div style="text-align:center;margin-top:8px;font-size:11px;color:#94a3b8;">No payment required to begin</div>
-      </div>
-
-      <!-- Plan selection banner — shown when ?plan= URL param is present -->
-      <div id="plan-selection-banner" style="display:none;margin:4px 0 10px;padding:10px 16px;background:rgba(0,200,240,0.09);border:1.5px solid rgba(56,217,245,0.45);border-radius:10px;text-align:center;">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(0,160,200,0.9);margin-bottom:3px;">✓ You selected</div>
-        <div id="plan-banner-text" style="font-size:14px;font-weight:700;color:#07111f;"></div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">Complete the workflow and your plan will be ready to activate.</div>
       </div>
 
       <button class="btn-primary" id="btn-begin-certify" onclick="startCertify()" style="font-size:16px;padding:14px 36px;opacity:.45;cursor:not-allowed;" disabled>
