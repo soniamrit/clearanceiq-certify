@@ -1220,6 +1220,12 @@ function redeemBetaCode(tier, tierLabel) {
   PaymentGuard.confirm();
   const inner = document.querySelector('.pay-inner');
   if (!inner) return true;
+
+  const includesPolicies = tier === 'defend' || tier === 'bundle';
+  const docList = includesPolicies
+    ? 'SSP · POA&amp;M · SPRS Worksheet · Attestation Letter · <strong>14 Security Policy Templates</strong>'
+    : 'SPRS Score Worksheet · POA&amp;M · SSP · Attestation Letter';
+
   inner.innerHTML = `
     <div style="max-width:520px;margin:0 auto;padding:40px 0;text-align:center;">
       <div style="font-size:64px;margin-bottom:16px;">🎁</div>
@@ -1230,14 +1236,18 @@ function redeemBetaCode(tier, tierLabel) {
         Welcome, <strong>${name}</strong>. Your complimentary access to ClearanceIQ CERTIFY is active.
         In exchange, we'd love a quick testimonial after you review your documents.
       </p>
-      <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:20px;margin-bottom:24px;text-align:left;">
+      <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:20px;margin-bottom:20px;text-align:left;">
         <div style="font-size:13px;font-weight:700;color:#15803D;margin-bottom:8px;">✓ All documents unlocked</div>
-        <div style="font-size:12px;color:#374151;">SPRS Score Worksheet · POA&M · SSP · Attestation Letter</div>
+        <div style="font-size:12px;color:#374151;line-height:1.8;">${docList}</div>
       </div>
-      <button onclick="generateSubmissionPackage()" 
-        style="width:100%;padding:16px;background:#059669;color:white;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
-        Generate My Documents Now →
+      <button onclick="generateSubmissionPackage()"
+        style="width:100%;padding:16px;background:#059669;color:white;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:10px;">
+        View My SSP &amp; POA&amp;M →
       </button>
+      ${includesPolicies ? `<button onclick="generateSubmissionPackage();setTimeout(()=>switchDoc('policies'),200)"
+        style="width:100%;padding:16px;background:#4F46E5;color:white;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+        🛡️ View My 14 Security Policies →
+      </button>` : ''}
     </div>
   `;
   return true;
