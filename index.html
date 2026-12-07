@@ -1244,7 +1244,7 @@ function redeemBetaCode(tier, tierLabel) {
         style="width:100%;padding:16px;background:#059669;color:white;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:10px;">
         View My SSP &amp; POA&amp;M →
       </button>
-      ${includesPolicies ? `<button onclick="generateSubmissionPackage();setTimeout(()=>switchDoc('policies'),200)"
+      ${includesPolicies ? `<button onclick="showScreen('screen-docs');setTimeout(()=>switchDoc('policies'),100)"
         style="width:100%;padding:16px;background:#4F46E5;color:white;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
         🛡️ View My 14 Security Policies →
       </button>` : ''}
