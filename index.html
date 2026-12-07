@@ -1171,7 +1171,8 @@ const BETA_CODES = [
   'Q1EtQkVUQS1NRUhUQTI=',    // CQ-BETA-MEHTA2
   'Q1EtQkVUQS1URVNUMQ==',    // CQ-BETA-TEST1  ← 100% off test code
   'Q1EtQkVUQS1URVNUMg==',    // CQ-BETA-TEST2  ← 100% off test code
-  'Q1EtQkVUQS1DT0JSQQ=='     // CQ-BETA-COBRA  ← Cobra Carbide
+  'Q1EtQkVUQS1DT0JSQQ==',    // CQ-BETA-COBRA     ← Cobra Carbide (DEFEND)
+  'Q1EtQkVUQS1DT0JSQUJETA=='  // CQ-BETA-COBRABDL  ← Cobra Carbide (BUNDLE)
 ];
 
 function checkPromoCode(val) {
@@ -3876,11 +3877,14 @@ function cuiAckToggle(cb) {
       if(planText) planText.textContent = PLAN_INFO[plan];
     }
 
-    // Deep-link to policy/DEFEND checkout: ?policy=1 (optionally ?promo=CQ-BETA-XXXXX)
+    // Deep-link to any tier checkout: ?tier=bundle|defend|document|sustain|redteam
+    // Also supports legacy ?policy=1 (→ defend). Optionally ?promo=CQ-BETA-XXXXX
     const promoParam = params.get('promo');
-    if(params.get('policy') === '1' || params.get('tier') === 'defend') {
+    const deepTier = params.get('tier') || (params.get('policy') === '1' ? 'defend' : null);
+    const validTiers = ['defend','bundle','document','sustain','redteam'];
+    if(deepTier && validTiers.includes(deepTier)) {
       setTimeout(function() {
-        pay('defend');
+        pay(deepTier);
         if(promoParam) {
           const pf = document.getElementById('pf-promo');
           if(pf) { pf.value = promoParam.toUpperCase(); checkPromoCode(pf.value); }
