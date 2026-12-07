@@ -2467,12 +2467,9 @@ function pay(tier) {
     redteam:  'AI RED TEAM — Add-on · $499'
   };
 
-  if (!url || url.includes('REPLACE')) {
-    // Stripe pending — show inline payment capture form
-    showPaymentForm(tier, tierNames[tier] || tier);
-  } else {
-    window.open(url, '_blank');
-  }
+  // Always show the internal form first so promo/beta codes can be applied.
+  // The form itself redirects to Stripe if no valid beta code is entered.
+  showPaymentForm(tier, tierNames[tier] || tier);
 }
 
 function showPaymentForm(tier, tierLabel) {
@@ -2557,6 +2554,13 @@ function submitPaymentForm(tier, tierLabel) {
 
   // Check beta/promo code first — if valid, bypass payment entirely
   if (redeemBetaCode(tier, tierLabel)) return;
+
+  // If a Stripe URL exists for this tier, redirect there for payment
+  const stripeUrl = STRIPE[tier];
+  if (stripeUrl && !stripeUrl.includes('REPLACE')) {
+    window.open(stripeUrl, '_blank');
+    return;
+  }
 
   const btn = document.querySelector('.pay-inner button');
   if (btn) { btn.textContent = 'Submitting...'; btn.disabled = true; }
