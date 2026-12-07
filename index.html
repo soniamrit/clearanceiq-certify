@@ -1112,6 +1112,7 @@ footer p{font-size:11px;color:#283848;}
         <div style="display:flex;gap:10px;">
           <button onclick="switchDoc('ssp')" id="btn-ssp" style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid #00C8F0;background:#00C8F0;color:#070F1E;font-family:'Inter',sans-serif;">SSP</button>
           <button onclick="switchDoc('poam')" id="btn-poam" style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:2px solid rgba(255,255,255,.2);background:transparent;color:white;font-family:'Inter',sans-serif;">POA&M</button>
+          <button onclick="switchDoc('policies')" id="btn-policies" style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:2px solid rgba(255,255,255,.2);background:transparent;color:white;font-family:'Inter',sans-serif;">🛡️ Policies</button>
           <button onclick="window.print()" style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:#059669;color:white;font-family:'Inter',sans-serif;">⬇ Save PDF</button>
           <button onclick="showScreen('screen-complete')" style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;background:#5B21B6;color:white;font-family:'Inter',sans-serif;">Submit for Expert Review →</button>
         </div>
@@ -2629,12 +2630,139 @@ function generateDocuments() {
 }
 
 function switchDoc(doc) {
-  document.getElementById('btn-ssp-tab').style.background = doc === 'ssp' ? '#00C8F0' : 'transparent';
-  document.getElementById('btn-ssp-tab').style.color = doc === 'ssp' ? '#070F1E' : 'white';
-  document.getElementById('btn-poam-tab').style.background = doc === 'poam' ? '#00C8F0' : 'transparent';
-  document.getElementById('btn-poam-tab').style.color = doc === 'poam' ? '#070F1E' : 'white';
+  ['ssp','poam','policies'].forEach(d => {
+    const btn = document.getElementById('btn-' + d) || document.getElementById('btn-' + d + '-tab');
+    if (btn) {
+      btn.style.background = doc === d ? '#00C8F0' : 'transparent';
+      btn.style.color = doc === d ? '#070F1E' : 'white';
+      btn.style.borderColor = doc === d ? '#00C8F0' : 'rgba(255,255,255,.2)';
+      btn.style.fontWeight = doc === d ? '700' : '600';
+    }
+  });
   if (doc === 'ssp') buildSSPDoc();
-  else buildPOAMDoc();
+  else if (doc === 'poam') buildPOAMDoc();
+  else buildPoliciesDoc();
+}
+
+function buildPoliciesDoc() {
+  const c = state.company;
+  const co = c.name || 'Your Organization';
+  const today = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+
+  const POLICIES = [
+    { id:'AC', name:'Access Control Policy',                    nist:'3.1.x',  desc:'User access, least privilege, remote access, CUI flow control' },
+    { id:'AT', name:'Awareness & Training Policy',              nist:'3.2.x',  desc:'Security awareness training for all personnel handling CUI' },
+    { id:'AU', name:'Audit & Accountability Policy',            nist:'3.3.x',  desc:'Audit log generation, review, retention, and protection' },
+    { id:'CM', name:'Configuration Management Policy',          nist:'3.4.x',  desc:'Baseline configurations, change control, least functionality' },
+    { id:'IA', name:'Identification & Authentication Policy',   nist:'3.5.x',  desc:'MFA, password standards, authenticator management' },
+    { id:'IR', name:'Incident Response Policy',                 nist:'3.6.x',  desc:'Incident handling, reporting, testing, and lessons learned' },
+    { id:'MA', name:'Maintenance Policy',                       nist:'3.7.x',  desc:'Controlled maintenance, remote maintenance, maintenance tools' },
+    { id:'MP', name:'Media Protection Policy',                  nist:'3.8.x',  desc:'CUI media access, marking, transport, sanitization, disposal' },
+    { id:'PS', name:'Personnel Security Policy',                nist:'3.9.x',  desc:'Screening, termination, transfer, third-party personnel' },
+    { id:'PE', name:'Physical Protection Policy',               nist:'3.10.x', desc:'Physical access, visitor control, monitoring, CUI workspace' },
+    { id:'RA', name:'Risk Assessment Policy',                   nist:'3.11.x', desc:'Periodic risk assessments, vulnerability scanning, remediation' },
+    { id:'CA', name:'Security Assessment Policy',               nist:'3.12.x', desc:'System assessment, plan of action, continuous monitoring' },
+    { id:'SC', name:'System & Communications Protection Policy',nist:'3.13.x', desc:'Boundary protection, encryption in transit, network segmentation' },
+    { id:'SI', name:'System & Information Integrity Policy',    nist:'3.14.x', desc:'Malware protection, security alerts, patching, spam protection' },
+  ];
+
+  // Determine which domains had gaps from the assessment
+  const gapDomains = new Set();
+  if (state.responses) {
+    Object.entries(state.responses).forEach(([id, r]) => {
+      if (r.status === 'not_implemented' || r.status === 'partial') {
+        const prefix = id.split('.')[0];
+        gapDomains.add(prefix.toUpperCase());
+      }
+    });
+  }
+
+  const rows = POLICIES.map(p => {
+    const hasGap = gapDomains.has(p.id);
+    const badge = hasGap
+      ? `<span style="font-size:10px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;border-radius:4px;padding:2px 6px;font-weight:700;">GAP NOTED</span>`
+      : `<span style="font-size:10px;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;border-radius:4px;padding:2px 6px;font-weight:700;">READY</span>`;
+    return `
+      <tr style="border-bottom:1px solid #F1F5F9;">
+        <td style="padding:12px 8px;font-weight:800;color:#1E293B;font-size:13px;white-space:nowrap;">${p.id}</td>
+        <td style="padding:12px 8px;">
+          <div style="font-weight:700;color:#0F172A;font-size:13px;margin-bottom:2px;">${p.name}</div>
+          <div style="font-size:11px;color:#64748B;">${p.desc}</div>
+        </td>
+        <td style="padding:12px 8px;font-size:11px;color:#94A3B8;white-space:nowrap;">NIST ${p.nist}</td>
+        <td style="padding:12px 8px;text-align:center;">${badge}</td>
+      </tr>`;
+  }).join('');
+
+  const gapNote = gapDomains.size > 0
+    ? `<div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#78350F;">
+        <strong>⚠ ${gapDomains.size} domain(s) with assessment gaps:</strong> Policies in those domains include remediation language and reference your POA&M. This is correct and expected — it shows auditors you have documented awareness of the gaps and a plan to close them.
+       </div>`
+    : `<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#065F46;">
+        ✅ No gaps detected — all 14 policies generate as fully-implemented attestations.
+       </div>`;
+
+  const html = `
+    <div style="max-width:860px;margin:0 auto;padding:32px 24px;font-family:'Inter',sans-serif;color:#0F172A;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">DEFEND — 14-Policy Pack</div>
+          <h1 style="font-size:26px;font-weight:900;margin:0 0 4px;">Security Policy Package</h1>
+          <div style="font-size:13px;color:#64748B;">${co} · Generated ${today}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#94A3B8;margin-bottom:4px;">NIST SP 800-171 · DFARS 252.204-7012</div>
+          <div style="font-size:11px;color:#94A3B8;">14 of 14 Control Families Covered</div>
+        </div>
+      </div>
+
+      ${gapNote}
+
+      <table style="width:100%;border-collapse:collapse;background:white;border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);">
+        <thead>
+          <tr style="background:#F8FAFC;border-bottom:2px solid #E2E8F0;">
+            <th style="padding:10px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748B;text-align:left;">Domain</th>
+            <th style="padding:10px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748B;text-align:left;">Policy Document</th>
+            <th style="padding:10px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748B;text-align:left;">Controls</th>
+            <th style="padding:10px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748B;text-align:center;">Status</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <div style="margin-top:28px;background:#F0F4FF;border:1px solid #C7D2FE;border-radius:10px;padding:20px;">
+        <div style="font-size:13px;font-weight:700;color:#3730A3;margin-bottom:8px;">📬 How You Receive Your Policies</div>
+        <div style="font-size:13px;color:#374151;line-height:1.7;">
+          Each policy is generated from your assessment data and pre-populated with <strong>${co}</strong>'s control implementations, gap language, and POA&M references.
+          Your full policy package will be delivered to <strong>${c.email || 'your registered email'}</strong> within <strong>2 business hours</strong> as a branded, signable PDF set — 14 documents ready for your compliance binder.
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button onclick="requestPolicyDelivery()" style="padding:12px 24px;background:#4F46E5;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+            📧 Send Policy Package to ${c.email || 'my email'} →
+          </button>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('doc-content').innerHTML = html;
+}
+
+function requestPolicyDelivery() {
+  const c = state.company;
+  const btn = document.querySelector('#doc-content button');
+  if (btn) { btn.textContent = 'Request sent ✓'; btn.disabled = true; btn.style.background = '#059669'; }
+  fetch('https://formspree.io/f/xwvgkjvk', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      type: 'POLICY_DELIVERY_REQUEST',
+      name: c.contact || '',
+      email: c.email || '',
+      company: c.name || '',
+      _subject: '📋 Policy Delivery Request — ' + (c.name || 'Unknown'),
+      _replyto: c.email || ''
+    })
+  }).catch(() => {});
 }
 
 function buildSSPDoc() {
