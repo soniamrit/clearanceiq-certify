@@ -3744,6 +3744,18 @@ function cuiAckToggle(cb) {
       if(planText) planText.textContent = PLAN_INFO[plan];
     }
 
+    // Deep-link to policy/DEFEND checkout: ?policy=1 (optionally ?promo=CQ-BETA-XXXXX)
+    const promoParam = params.get('promo');
+    if(params.get('policy') === '1' || params.get('tier') === 'defend') {
+      setTimeout(function() {
+        pay('defend');
+        if(promoParam) {
+          const pf = document.getElementById('pf-promo');
+          if(pf) { pf.value = promoParam.toUpperCase(); checkPromoCode(pf.value); }
+        }
+      }, 350);
+    }
+
     // Show welcome banner if arriving from ASSESS (ref=assess or score param present)
     if(ref === 'assess' || score) {
       const banner = document.getElementById('assess-welcome');
