@@ -408,30 +408,25 @@ footer p{font-size:11px;color:#283848;}
       <!-- Pricing preview — visible before starting -->
       <div style="margin:20px 0 16px;border-top:1px solid rgba(56,217,245,0.12);padding-top:20px;">
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(56,217,245,0.6);text-align:center;margin-bottom:12px;">What you get · Plans &amp; pricing</div>
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-          <div style="background:rgba(0,200,240,0.04);border:1px solid rgba(56,217,245,0.15);border-radius:10px;padding:12px 10px;text-align:center;">
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(0,160,200,0.9);margin-bottom:4px;">DOCUMENT</div>
-            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">$499</div>
-            <div style="font-size:10px;color:#64748b;margin-top:4px;">SSP + POA&amp;M · One-time</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div style="background:rgba(0,200,240,0.03);border:1px solid rgba(56,217,245,0.12);border-radius:10px;padding:12px 10px;text-align:center;">
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(0,160,200,0.7);margin-bottom:4px;">DISCOVER</div>
+            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">Free</div>
+            <div style="font-size:10px;color:#64748b;margin-top:4px;">Assessment + gap report</div>
           </div>
-          <div style="background:rgba(0,200,240,0.04);border:1px solid rgba(56,217,245,0.15);border-radius:10px;padding:12px 10px;text-align:center;">
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(0,160,200,0.9);margin-bottom:4px;">DEFEND</div>
-            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">$299</div>
-            <div style="font-size:10px;color:#64748b;margin-top:4px;">14 Policy Templates · /yr</div>
-          </div>
-          <div style="background:rgba(56,217,245,0.08);border:2px solid rgba(56,217,245,0.4);border-radius:10px;padding:12px 10px;text-align:center;position:relative;">
-            <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#00c8f0;color:#07111f;font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;">Best Value</div>
-            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0098b8;margin-bottom:4px;">BUNDLE</div>
-            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">$699</div>
-            <div style="font-size:10px;color:#64748b;margin-top:4px;">SSP + POA&amp;M + Policies</div>
+          <div style="background:rgba(56,217,245,0.08);border:2px solid rgba(56,217,245,0.45);border-radius:10px;padding:12px 10px;text-align:center;position:relative;">
+            <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#00c8f0;color:#07111f;font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;">Most Popular</div>
+            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0098b8;margin-bottom:4px;">CERTIFY</div>
+            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">$999</div>
+            <div style="font-size:10px;color:#64748b;margin-top:4px;">Full package · One-time</div>
           </div>
           <div style="background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.2);border-radius:10px;padding:12px 10px;text-align:center;">
             <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#7c3aed;margin-bottom:4px;">SUSTAIN</div>
-            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">$2,400</div>
-            <div style="font-size:10px;color:#64748b;margin-top:4px;">Annual plan · ≤25 FTE</div>
+            <div style="font-size:22px;font-weight:800;color:#07111f;line-height:1.1;">$4,999</div>
+            <div style="font-size:10px;color:#64748b;margin-top:4px;">Annual · Stay certified</div>
           </div>
         </div>
-        <div style="text-align:center;margin-top:8px;font-size:11px;color:#94a3b8;">No payment required to begin</div>
+        <div style="text-align:center;margin-top:8px;font-size:11px;color:#94a3b8;">No payment required to begin · Assessment is always free</div>
       </div>
 
       <button class="btn-primary" id="btn-begin-certify" onclick="startCertify()" style="font-size:16px;padding:14px 36px;opacity:.45;cursor:not-allowed;" disabled>
@@ -440,7 +435,7 @@ footer p{font-size:11px;color:#283848;}
       <div id="begin-hint" style="margin-top:8px;padding:8px 14px;background:rgba(234,179,8,0.07);border:1px solid rgba(234,179,8,0.28);border-radius:8px;font-size:12px;color:#78350f;text-align:center;line-height:1.5;">
         Fill in Company Name, Contact Name &amp; Email above — then confirm the CUI attestation at the top of this page.
       </div>
-      <p style="font-size:12px;color:var(--slate);margin-top:10px;">Estimated time: 60–90 minutes · Assessment free · Documents from $499</p>
+      <p style="font-size:12px;color:var(--slate);margin-top:10px;">Estimated time: 60–90 minutes · Assessment free · Full certification from $999</p>
       <div style="margin-top:12px;">
         <div style="display:inline-block;position:relative;">
           <span style="display:inline-block;cursor:pointer;background:transparent;color:var(--cyan);border:2px solid var(--cyan);padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;">
@@ -456,9 +451,9 @@ footer p{font-size:11px;color:#283848;}
       <div style="margin-top:20px;border-top:1px solid rgba(0,200,240,.18);padding-top:18px;">
         <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:8px;">Just need policy documents? No assessment required.</div>
         <button onclick="showScreen('screen-policy-gen')" style="width:100%;padding:12px 24px;background:rgba(0,200,240,.06);border:1.5px solid rgba(0,200,240,.4);color:var(--cyan);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;">
-          🛡️ Policy Generator — $2,999 one-time (all 14) · $299.99 each →
+          🛡️ Policy Generator — $3,999 one-time (all 14) · $599 each →
         </button>
-        <div style="font-size:11px;color:var(--slate);margin-top:6px;text-align:center;">One-time purchase · 14 NIST SP 800-171 policy templates · Instant generation · Not included in DEFEND subscription</div>
+        <div style="font-size:11px;color:var(--slate);margin-top:6px;text-align:center;">One-time purchase · 14 NIST SP 800-171 policy templates · Instant generation · Available as standalone add-on</div>
       </div>
     </div>
   </div>
@@ -612,91 +607,54 @@ footer p{font-size:11px;color:#283848;}
           </div>
         </div>
 
-        <!-- WHO IS THIS FOR — TurboTax style -->
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:16px;">
+        <!-- CHOOSE YOUR PLAN -->
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:16px;">
 
-          <!-- OPTION 1: DOCUMENT -->
-          <div style="border:2px solid #E2E8F0;border-radius:16px;padding:24px;cursor:pointer;transition:all .2s;background:white;" onclick="selectTier('document')" id="tier-document">
-            <div style="text-align:center;margin-bottom:16px;">
-              <div style="font-size:32px;margin-bottom:4px;">📋</div>
-              <div style="font-size:11px;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">DOCUMENT</div>
-              <div style="font-size:28px;font-weight:900;color:#7C3AED;font-family:'Barlow Condensed',sans-serif;line-height:1;">$499</div>
-              <div style="font-size:11px;color:#94A3B8;">one-time</div>
-            </div>
-            <div style="background:#F5F3FF;border-radius:8px;padding:12px;margin-bottom:14px;">
-              <div style="font-size:12px;font-weight:700;color:#7C3AED;margin-bottom:4px;">Best for:</div>
-              <div style="font-size:12px;color:#64748B;line-height:1.5;">Companies with IT staff who understand the controls and want to review the documents themselves before signing.</div>
-            </div>
-            <div style="font-size:12px;color:#334155;margin-bottom:8px;font-weight:700;">What happens:</div>
-            <div style="font-size:12px;color:#64748B;line-height:1.8;">
-              1. Your responses generate documents instantly<br/>
-              2. You review the SSP and POA&M yourself<br/>
-              3. Your Affirming Official reviews and signs<br/>
-              4. You submit to SPRS
-            </div>
-            <div style="margin:14px 0;border-top:1px solid #F0F4FA;padding-top:12px;">
-              <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px;">Included:</div>
-              <div style="font-size:12px;color:#64748B;line-height:1.9;">
-                ✓ System Security Plan (SSP)<br/>
-                ✓ Plan of Action & Milestones (POA&M)<br/>
-                ✓ SPRS Score Worksheet<br/>
-                ✓ Affirming Official Letter<br/>
-                <span style="color:#CBD5E0;">✗ No expert review</span><br/>
-                <span style="color:#CBD5E0;">✗ No policy templates</span>
-              </div>
-            </div>
-            <div style="background:#FFF8F0;border:1px solid #FED7AA;border-radius:6px;padding:8px;margin-bottom:14px;font-size:11px;color:#92400E;">
-              ⚠ You are responsible for verifying all responses are accurate and defensible before your Affirming Official signs.
-            </div>
-            <button class="btn-pay" onclick="pay('document')">Get My Documents — $499 →</button>
-          </div>
-
-          <!-- OPTION 2: BUNDLE -->
+          <!-- OPTION 1: CERTIFY -->
           <div style="border:2px solid #00C8F0;border-radius:16px;padding:24px;cursor:pointer;transition:all .2s;background:linear-gradient(135deg,#F0FDFF,#F4FCFF);" onclick="selectTier('bundle')" id="tier-bundle">
             <div style="text-align:center;margin-bottom:16px;">
               <div style="background:#00C8F0;color:#070F1E;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:8px;">✦ MOST POPULAR</div>
               <div style="font-size:32px;margin-bottom:4px;">🛡️</div>
-              <div style="font-size:11px;font-weight:700;color:#0099CC;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">BUNDLE</div>
-              <div style="font-size:28px;font-weight:900;color:#0099CC;font-family:'Barlow Condensed',sans-serif;line-height:1;">$699</div>
+              <div style="font-size:11px;font-weight:700;color:#0099CC;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">CERTIFY</div>
+              <div style="font-size:28px;font-weight:900;color:#0099CC;font-family:'Barlow Condensed',sans-serif;line-height:1;">$999</div>
               <div style="font-size:11px;color:#94A3B8;">one-time</div>
             </div>
             <div style="background:#E0F7FD;border-radius:8px;padding:12px;margin-bottom:14px;">
               <div style="font-size:12px;font-weight:700;color:#0099CC;margin-bottom:4px;">Best for:</div>
-              <div style="font-size:12px;color:#64748B;line-height:1.5;">Companies without dedicated IT security staff who want a professional to review their responses and make sure nothing is missing or vague before signing.</div>
+              <div style="font-size:12px;color:#64748B;line-height:1.5;">Most first-time CMMC submitters. Everything you need to become SPRS-ready, with a compliance professional reviewing your documentation before you sign.</div>
             </div>
             <div style="font-size:12px;color:#334155;margin-bottom:8px;font-weight:700;">What happens:</div>
             <div style="font-size:12px;color:#64748B;line-height:1.8;">
-              1. Your responses generate documents<br/>
+              1. Your responses generate documents instantly<br/>
               2. <strong style="color:#334155;">A ClearanceIQ compliance professional reviews all 110 controls</strong><br/>
               3. We flag any weak or vague descriptions<br/>
               4. You make any updates (1 revision included)<br/>
-              5. ClearanceIQ adds practitioner review notation<br/>
-              6. Your Affirming Official signs and submits
+              5. Your Affirming Official signs and submits to SPRS
             </div>
             <div style="margin:14px 0;border-top:1px solid #BAE6FD;padding-top:12px;">
               <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px;">Included:</div>
               <div style="font-size:12px;color:#64748B;line-height:1.9;">
-                ✓ Everything in Do It Yourself<br/>
-                ✓ Expert review of all 110 control responses<br/>
-                ✓ Practitioner review notation on SSP<br/>
-                ✓ Access Control Policy template<br/>
-                ✓ Incident Response Plan template<br/>
-                ✓ One revision cycle (48hr turnaround)
+                ✓ System Security Plan (SSP)<br/>
+                ✓ Plan of Action &amp; Milestones (POA&amp;M)<br/>
+                ✓ All 14 NIST SP 800-171 policy templates<br/>
+                ✓ SPRS Score Worksheet &amp; Affirming Official Letter<br/>
+                ✓ Expert practitioner review (48hr turnaround)<br/>
+                ✓ .docx + .pdf — yours to keep forever
               </div>
             </div>
             <div style="background:#E0F7FD;border:1px solid #BAE6FD;border-radius:6px;padding:8px;margin-bottom:14px;font-size:11px;color:#0D4F6B;">
-              💡 <strong>What "practitioner review" means:</strong> A ClearanceIQ compliance professional reviews your documentation for completeness and quality — not a formal CMMC certification, but a professional second set of eyes before your Affirming Official signs.
+              💡 <strong>What "practitioner review" means:</strong> A ClearanceIQ compliance professional reviews your documentation for completeness and quality — a professional second set of eyes before your Affirming Official signs.
             </div>
-            <button class="btn-pay cyan" onclick="pay('bundle')">Get SSP + Policies Bundle — $699 →</button>
+            <button class="btn-pay cyan" onclick="pay('bundle')">Get CERTIFY Package — $999 →</button>
           </div>
 
-          <!-- OPTION 3: SUSTAIN -->
+          <!-- OPTION 2: SUSTAIN -->
           <div style="border:2px solid #5B21B6;border-radius:16px;padding:24px;cursor:pointer;transition:all .2s;background:linear-gradient(135deg,#FAF5FF,#F5F0FF);" onclick="selectTier('sustain')" id="tier-sustain">
             <div style="text-align:center;margin-bottom:16px;">
               <div style="font-size:32px;margin-bottom:4px;">🔄</div>
               <div style="font-size:11px;font-weight:700;color:#5B21B6;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">SUSTAIN</div>
-              <div style="font-size:28px;font-weight:900;color:#5B21B6;font-family:'Barlow Condensed',sans-serif;line-height:1;">$2,400</div>
-              <div style="font-size:11px;color:#94A3B8;">per year · annual recertification</div>
+              <div style="font-size:28px;font-weight:900;color:#5B21B6;font-family:'Barlow Condensed',sans-serif;line-height:1;">$4,999</div>
+              <div style="font-size:11px;color:#94A3B8;">per year · stay certified annually</div>
             </div>
             <div style="background:#F3E8FF;border-radius:8px;padding:12px;margin-bottom:14px;">
               <div style="font-size:12px;font-weight:700;color:#5B21B6;margin-bottom:4px;">Best for:</div>
@@ -724,27 +682,27 @@ footer p{font-size:11px;color:#283848;}
             <div style="background:#F3E8FF;border:1px solid #DDD6FE;border-radius:6px;padding:8px;margin-bottom:14px;font-size:11px;color:#4C1D95;">
               🛡️ <strong>Why this matters:</strong> The DOJ Civil Cyber-Fraud Initiative has collected $2.6B+ in settlements. An inaccurate SPRS score carries treble damages. The AI Red Team finds problems before the government does.
             </div>
-            <button class="btn-pay" style="background:#5B21B6;" onclick="pay('sustain')">Annual Recertification — $2,400/yr →</button>
+            <button class="btn-pay" style="background:#5B21B6;" onclick="pay('sustain')">Start Annual Plan — $4,999/yr →</button>
           </div>
 
         </div>
 
         <div style="text-align:center;padding:16px;background:#F8FAFC;border-radius:10px;margin-bottom:16px;">
           <div style="font-size:13px;color:#64748B;margin-bottom:6px;">Add-on options:</div>
-          <button class="btn-back" onclick="pay('defend')" style="font-size:13px;margin-right:8px;">DEFEND — 14-Policy Pack · $299/yr →</button>
-          <button class="btn-back" onclick="pay('redteam')" style="font-size:13px;">AI RED TEAM — Add-on · $499 →</button>
+          <button class="btn-back" onclick="showScreen('screen-policy-gen')" style="font-size:13px;margin-right:8px;">Policy Generator — $3,999 all 14 · $599 each →</button>
+          <button class="btn-back" onclick="pay('redteam')" style="font-size:13px;">AI Red Team — $499/run →</button>
         </div>
 
         <!-- NOT SURE WHICH TO CHOOSE -->
         <div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px;">
           <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:4px;">🤔 Not sure which is right for you?</div>
-          <div style="font-size:12px;color:#64748B;margin-bottom:10px;">Most first-time CMMC submitters choose <strong>BUNDLE ($699)</strong> — SSP + POA&M + all 14 policy templates gives you everything you need to be audit-ready at a price that makes sense.</div>
+          <div style="font-size:12px;color:#64748B;margin-bottom:10px;">Most first-time CMMC submitters choose <strong>CERTIFY ($999)</strong> — SSP + POA&amp;M + all 14 policy templates + expert review gives you everything you need to be audit-ready.</div>
           <a href="https://calendar.app.google/Pjda2oz5m4b5Qoeq5" target="_blank" style="font-size:13px;font-weight:700;color:#0099CC;text-decoration:none;">Schedule a free 15-minute call to talk through your situation →</a>
         </div>
 
         <div style="text-align:center;padding:20px;background:#F7F9FC;border-radius:12px;margin-top:8px;">
-          <div style="font-size:13px;color:var(--slate);margin-bottom:8px;">Want ongoing policy coverage?</div>
-          <button class="btn-back" onclick="pay('defend')" style="font-size:14px;">DEFEND — 14-Policy Pack · $299/yr →</button>
+          <div style="font-size:13px;color:var(--slate);margin-bottom:8px;">Just need policy documents?</div>
+          <button class="btn-back" onclick="showScreen('screen-policy-gen')" style="font-size:14px;">Policy Generator — $3,999 all 14 · $599 each →</button>
         </div>
 
         <div style="text-align:center;margin-top:16px;">
@@ -1227,7 +1185,7 @@ footer p{font-size:11px;color:#283848;}
             <div style="display:flex;align-items:center;gap:10px;">
               <div id="pg-radio-all" style="width:16px;height:16px;border-radius:50%;border:5px solid var(--cyan);background:white;flex-shrink:0;"></div>
               <div style="flex:1;">
-                <div style="font-size:13px;font-weight:800;color:var(--navy);">All 14 Policies — $2,999</div>
+                <div style="font-size:13px;font-weight:800;color:var(--navy);">All 14 Policies — $3,999</div>
                 <div style="font-size:11px;color:var(--slate);margin-top:1px;">Complete NIST SP 800-171 policy suite</div>
               </div>
             </div>
@@ -1239,7 +1197,7 @@ footer p{font-size:11px;color:#283848;}
             <div style="display:flex;align-items:center;gap:10px;">
               <div id="pg-radio-custom" style="width:16px;height:16px;border-radius:50%;border:2px solid #CBD5E1;flex-shrink:0;"></div>
               <div>
-                <div style="font-size:13px;font-weight:800;color:var(--navy);">Select Individual Policies — $299.99 each</div>
+                <div style="font-size:13px;font-weight:800;color:var(--navy);">Select Individual Policies — $599 each</div>
                 <div style="font-size:11px;color:var(--slate);margin-top:1px;">Pick only what you need</div>
               </div>
             </div>
@@ -1254,7 +1212,7 @@ footer p{font-size:11px;color:#283848;}
           <div style="padding:10px 12px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div style="font-size:12px;font-weight:600;color:var(--slate);">Total <span style="font-weight:400;color:#94A3B8;">(one-time)</span>:</div>
-              <div id="pg-price-display" style="font-size:22px;font-weight:900;color:var(--navy);">$2,999</div>
+              <div id="pg-price-display" style="font-size:22px;font-weight:900;color:var(--navy);">$3,999</div>
             </div>
             <div id="pg-count-display" style="font-size:11px;color:#94A3B8;text-align:right;margin-top:1px;">14 policy documents · Best Value</div>
           </div>
@@ -1469,17 +1427,18 @@ function redeemBetaCode(tier, tierLabel) {
 // ── STRIPE PAYMENT LINKS ─────────────────────────────
 // Updated 2024-12 to match marketing site pricing at clearanceiq.io
 const STRIPE = {
-  document: 'https://buy.stripe.com/dRm8wJgfm5pP9YX1nq5ZC05',  // $499 one-time — DOCUMENT SSP+POA&M
-  defend:   'https://buy.stripe.com/9B68wJd3a6tT0oneac5ZC06',   // $299/yr — DEFEND 14-Policy Pack
-  bundle:   'https://buy.stripe.com/9B6eV74wE3hH2wvaY05ZC07',   // $699 one-time — BUNDLE SSP+POA&M+Policies
-  sustain:  'https://buy.stripe.com/6oUbIV3sA5pP7QPgik5ZC08',   // $2,400/yr — SUSTAIN Annual Recertification
-  redteam:  'https://buy.stripe.com/28EbIV5AIcSh6ML9TW5ZC09',   // $499 one-time — AI RED TEAM Add-on
+  // TODO: Replace these with new Stripe product links at updated prices before launch
+  document: 'https://buy.stripe.com/dRm8wJgfm5pP9YX1nq5ZC05',  // legacy $499 → update to CERTIFY $999
+  defend:   'https://buy.stripe.com/9B68wJd3a6tT0oneac5ZC06',   // legacy $299/yr → update to Policy Generator $3,999
+  bundle:   'https://buy.stripe.com/9B6eV74wE3hH2wvaY05ZC07',   // legacy $699 → update to CERTIFY $999
+  sustain:  'https://buy.stripe.com/6oUbIV3sA5pP7QPgik5ZC08',   // legacy $2,400/yr → update to SUSTAIN $4,999/yr
+  redteam:  'https://buy.stripe.com/28EbIV5AIcSh6ML9TW5ZC09',   // $499/run — AI RED TEAM (unchanged)
 };
 // ── POLICY GENERATOR STRIPE LINKS ────────────────────────────────────────
 // TODO: Create these products in your Stripe dashboard, then replace the placeholder URLs
 const PG_STRIPE = {
-  all_14: 'REPLACE_WITH_STRIPE_URL_ALL_14_POLICIES',   // $2,999 — all 14 policy templates
-  single:  'REPLACE_WITH_STRIPE_URL_SINGLE_POLICY',    // $299.99 — single policy template
+  all_14: 'REPLACE_WITH_STRIPE_URL_ALL_14_POLICIES',   // $3,999 — all 14 policy templates
+  single:  'REPLACE_WITH_STRIPE_URL_SINGLE_POLICY',    // $599 — single policy template
 };
 // ── ANTHROPIC BACKEND ────────────────────────────────
 // Set ANTHROPIC_API_KEY in Netlify → Site settings → Environment variables
@@ -2691,11 +2650,11 @@ const QUESTIONS_FLAT = typeof DOMAINS !== 'undefined'
 function pay(tier) {
   const url = STRIPE[tier];
   const tierNames = {
-    document: 'DOCUMENT — SSP + POA&M · $499',
-    bundle:   'BUNDLE — SSP + POA&M + Policies · $699',
-    sustain:  'SUSTAIN — Annual Recertification · $2,400/yr',
-    defend:   'DEFEND — 14-Policy Pack · $299/yr',
-    redteam:  'AI RED TEAM — Add-on · $499'
+    document: 'CERTIFY — Full Certification Package · $999 one-time',
+    bundle:   'CERTIFY — Full Certification Package · $999 one-time',
+    sustain:  'SUSTAIN — Annual Compliance Plan · $4,999/yr',
+    defend:   'Policy Generator — All 14 Policies · $3,999',
+    redteam:  'AI RED TEAM — Add-on · $499/run'
   };
 
   // Always show the internal form first so promo/beta codes can be applied.
@@ -2936,7 +2895,7 @@ function buildPoliciesDoc() {
     <div style="max-width:860px;margin:0 auto;padding:32px 24px;font-family:'Inter',sans-serif;color:#0F172A;">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
         <div>
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">DEFEND — 14-Policy Pack</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6366F1;margin-bottom:4px;">Policy Generator — 14-Policy Suite</div>
           <h1 style="font-size:26px;font-weight:900;margin:0 0 4px;">Security Policy Package</h1>
           <div style="font-size:13px;color:#64748B;">${co} · Generated ${today}</div>
         </div>
@@ -3613,17 +3572,13 @@ function showFreePreview() {
       <p style="font-size:14px;color:#C7D2FE;margin-bottom:24px;">
         Your POA&M, SSP, and Affirming Official Letter are ready — select a package to download everything.
       </p>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
-        <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:16px;cursor:pointer;" onclick="showScreen('screen-payment')">
-          <div style="font-size:18px;font-weight:900;font-family:'Barlow Condensed',sans-serif;">$499</div>
-          <div style="font-size:11px;color:#C7D2FE;">DOCUMENT</div>
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px;">
         <div style="background:rgba(0,200,240,.2);border:2px solid #00C8F0;border-radius:10px;padding:16px;cursor:pointer;" onclick="showScreen('screen-payment')">
-          <div style="font-size:18px;font-weight:900;font-family:'Barlow Condensed',sans-serif;">$699</div>
-          <div style="font-size:11px;color:#00C8F0;">BUNDLE ✦</div>
+          <div style="font-size:18px;font-weight:900;font-family:'Barlow Condensed',sans-serif;">$999</div>
+          <div style="font-size:11px;color:#00C8F0;">CERTIFY ✦ one-time</div>
         </div>
         <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:16px;cursor:pointer;" onclick="showScreen('screen-payment')">
-          <div style="font-size:18px;font-weight:900;font-family:'Barlow Condensed',sans-serif;">$2,400</div>
+          <div style="font-size:18px;font-weight:900;font-family:'Barlow Condensed',sans-serif;">$4,999</div>
           <div style="font-size:11px;color:#C7D2FE;">SUSTAIN /yr</div>
         </div>
       </div>
@@ -4092,11 +4047,14 @@ function cuiAckToggle(cb) {
 
     // Show plan selection banner if arriving from main site with ?plan= param
     const PLAN_INFO = {
-      document: 'DOCUMENT — SSP + POA&M · $499 one-time',
-      defend:   'DEFEND — 14 Policy Templates · $299/yr',
-      bundle:   'BUNDLE — SSP + POA&M + Policies · $699 one-time (Best Value)',
-      redteam:  'AI RED TEAM REVIEW — $499 per review run',
-      sustain:  'SUSTAIN — Annual Compliance Plan · $2,400/yr'
+      certify:  'CERTIFY — Full Certification Package · $999 one-time',
+      sustain:  'SUSTAIN — Annual Compliance Plan · $4,999/yr',
+      redteam:  'AI RED TEAM — $499 per review run',
+      policy:   'Policy Generator — $3,999 all 14 policies',
+      // legacy keys preserved for any existing deep-links
+      document: 'CERTIFY — Full Certification Package · $999 one-time',
+      bundle:   'CERTIFY — Full Certification Package · $999 one-time',
+      defend:   'Policy Generator — $3,999 all 14 policies'
     };
     const plan = params.get('plan');
     if(plan && PLAN_INFO[plan]) {
@@ -4192,7 +4150,7 @@ function pgInitPolicyList() {
         onchange="pgTogglePolicy(${i})"
         style="accent-color:var(--cyan);width:13px;height:13px;flex-shrink:0;"/>
       <div style="flex:1;"><strong style="color:var(--navy);">${p.id}</strong><span style="color:#374151;"> — ${p.name}</span></div>
-      <span style="color:#94A3B8;font-weight:600;white-space:nowrap;">$299.99</span>
+      <span style="color:#94A3B8;font-weight:600;white-space:nowrap;">$599</span>
     </label>
   `).join('');
 }
@@ -4229,11 +4187,11 @@ function pgUpdatePrice() {
   const dp=document.getElementById('pg-price-display'), dc=document.getElementById('pg-count-display');
   if(!dp) return;
   if(pgState.selection==='all') {
-    dp.textContent='$2,999';
+    dp.textContent='$3,999';
     if(dc) dc.textContent='14 policy documents · Best Value';
   } else {
     const n=pgState.selected.size;
-    const t=(n*299.99).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    const t=(n*599).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
     dp.textContent='$'+t;
     if(dc) dc.textContent=n+' polic'+(n===1?'y':'ies')+' selected';
   }
