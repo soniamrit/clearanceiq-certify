@@ -451,6 +451,15 @@ footer p{font-size:11px;color:#283848;}
                  onchange="handleProgressFile(this)">
         </div>
       </div>
+
+      <!-- POLICY GENERATOR ENTRY -->
+      <div style="margin-top:20px;border-top:1px solid rgba(0,200,240,.18);padding-top:18px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:8px;">Just need policy documents?</div>
+        <button onclick="showScreen('screen-policy-gen')" style="width:100%;padding:12px 24px;background:rgba(0,200,240,.06);border:1.5px solid rgba(0,200,240,.4);color:var(--cyan);border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;">
+          🛡️ Policy Generator — $2,999 all 14 · $299.99 each →
+        </button>
+        <div style="font-size:11px;color:var(--slate);margin-top:6px;text-align:center;">14 NIST SP 800-171 policy templates · Instant generation · No assessment required</div>
+      </div>
     </div>
   </div>
 
@@ -1141,6 +1150,204 @@ footer p{font-size:11px;color:#283848;}
       <button class="btn-primary" onclick="window.location.href='https://clearanceiq.io'" style="font-size:15px;padding:14px 32px;">Return to ClearanceIQ</button>
     </div>
   </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SCREEN: POLICY GENERATOR
+       Stand-alone product: 14 NIST SP 800-171 policy templates, instant PDF
+       3-step flow: (1) Company Info + Policy Selection → (2) License Agreement + Payment → (3) Download
+  ════════════════════════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-policy-gen" style="display:none;">
+  <div style="max-width:900px;margin:0 auto;padding:28px 16px 80px;">
+
+    <!-- Header bar -->
+    <div style="background:var(--navy);border-radius:16px;padding:28px 24px 20px;margin-bottom:20px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:8px;">📋</div>
+      <div style="font-size:30px;font-weight:900;color:white;font-family:'Barlow Condensed','Inter',sans-serif;letter-spacing:-.5px;margin-bottom:4px;">
+        ClearanceIQ <span style="color:var(--cyan);">POLICY GENERATOR</span>
+      </div>
+      <div style="font-size:13px;color:#607090;margin-bottom:18px;">14 NIST SP 800-171 Rev 2 Security Policy Templates · Licensed for Internal Use Only</div>
+      <!-- Step dots -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:0;">
+        <div id="pgdot-1" style="width:30px;height:30px;border-radius:50%;background:var(--cyan);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;flex-shrink:0;">1</div>
+        <div style="width:44px;height:2px;background:rgba(255,255,255,.12);"></div>
+        <div id="pgdot-2" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;transition:all .2s;flex-shrink:0;">2</div>
+        <div style="width:44px;height:2px;background:rgba(255,255,255,.12);"></div>
+        <div id="pgdot-3" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;transition:all .2s;flex-shrink:0;">3</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:0;margin-top:5px;">
+        <div style="width:30px;text-align:center;font-size:9px;color:var(--cyan);font-weight:700;">INFO</div>
+        <div style="width:44px;"></div>
+        <div id="pglabel-2" style="width:30px;text-align:center;font-size:9px;color:rgba(255,255,255,.25);font-weight:700;">AGREE</div>
+        <div style="width:44px;"></div>
+        <div id="pglabel-3" style="width:30px;text-align:center;font-size:9px;color:rgba(255,255,255,.25);font-weight:700;">GET</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <button onclick="showScreen('screen-intro')" style="background:transparent;border:none;color:#64748B;font-size:13px;cursor:pointer;padding:0;font-family:'Inter',sans-serif;">← Back to main app</button>
+    </div>
+
+    <!-- ── STEP 1: Company Info + Policy Selection ───────────────────────── -->
+    <div id="pg-s1" style="display:block;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+
+        <!-- Company info card -->
+        <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:22px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:14px;">📋 Company Information</div>
+          <div style="display:grid;gap:10px;">
+            <div>
+              <label style="font-size:11px;font-weight:600;color:var(--navy);display:block;margin-bottom:3px;">Company Legal Name *</label>
+              <input class="form-input" id="pg-name" placeholder="Your Company Name" style="font-size:13px;padding:8px 12px;"/>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:600;color:var(--navy);display:block;margin-bottom:3px;">CAGE Code</label>
+              <input class="form-input" id="pg-cage" placeholder="e.g. 7F3A1 (optional)" style="font-size:13px;padding:8px 12px;"/>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:600;color:var(--navy);display:block;margin-bottom:3px;">Authorizing Official Name *</label>
+              <input class="form-input" id="pg-contact" placeholder="Full Name" style="font-size:13px;padding:8px 12px;"/>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:600;color:var(--navy);display:block;margin-bottom:3px;">Contact Email *</label>
+              <input class="form-input" id="pg-email" type="email" placeholder="contact@company.com" style="font-size:13px;padding:8px 12px;"/>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:600;color:var(--navy);display:block;margin-bottom:3px;">Business Address</label>
+              <input class="form-input" id="pg-address" placeholder="123 Main St, City, ST 12345" style="font-size:13px;padding:8px 12px;"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Policy selection card -->
+        <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:22px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:12px;">🛡️ Select Your Policies</div>
+
+          <!-- All 14 -->
+          <div id="pg-opt-all" onclick="pgSetSel('all')" style="cursor:pointer;padding:12px;border-radius:10px;border:2px solid var(--cyan);background:#E0F7FD;margin-bottom:8px;transition:all .15s;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div id="pg-radio-all" style="width:16px;height:16px;border-radius:50%;border:5px solid var(--cyan);background:white;flex-shrink:0;"></div>
+              <div style="flex:1;">
+                <div style="font-size:13px;font-weight:800;color:var(--navy);">All 14 Policies — $2,999</div>
+                <div style="font-size:11px;color:var(--slate);margin-top:1px;">Complete NIST SP 800-171 policy suite</div>
+              </div>
+            </div>
+            <div style="margin-top:7px;font-size:11px;color:#059669;font-weight:600;padding-left:26px;">✓ Save $1,200 vs. individual pricing</div>
+          </div>
+
+          <!-- Individual -->
+          <div id="pg-opt-custom" onclick="pgSetSel('custom')" style="cursor:pointer;padding:12px;border-radius:10px;border:2px solid var(--border);background:white;margin-bottom:8px;transition:all .15s;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div id="pg-radio-custom" style="width:16px;height:16px;border-radius:50%;border:2px solid #CBD5E1;flex-shrink:0;"></div>
+              <div>
+                <div style="font-size:13px;font-weight:800;color:var(--navy);">Select Individual Policies — $299.99 each</div>
+                <div style="font-size:11px;color:var(--slate);margin-top:1px;">Pick only what you need</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Policy checklist (custom mode) -->
+          <div id="pg-policy-list" style="display:none;border:1px solid var(--border);border-radius:8px;overflow:hidden;max-height:195px;overflow-y:auto;margin-bottom:8px;">
+            <!-- populated by pgInitPolicyList() -->
+          </div>
+
+          <!-- Price box -->
+          <div style="padding:10px 12px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="font-size:12px;font-weight:600;color:var(--slate);">Total:</div>
+              <div id="pg-price-display" style="font-size:22px;font-weight:900;color:var(--navy);">$2,999</div>
+            </div>
+            <div id="pg-count-display" style="font-size:11px;color:#94A3B8;text-align:right;margin-top:1px;">14 policy documents · Best Value</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-s1-err" style="display:none;padding:9px 14px;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;font-size:12px;color:#991B1B;margin-bottom:12px;"></div>
+
+      <div style="text-align:center;">
+        <button onclick="pgS1Next()" style="padding:13px 40px;background:var(--cyan);color:var(--navy);border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;">
+          Continue to License Agreement →
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: License Agreement + Payment ───────────────────────────── -->
+    <div id="pg-s2" style="display:none;">
+      <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:14px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);margin-bottom:14px;">📜 ClearanceIQ Policy Template License Agreement</div>
+
+        <div style="font-size:12px;color:#374151;line-height:1.75;padding:14px;background:#F8FAFC;border-radius:8px;border:1px solid var(--border);margin-bottom:16px;max-height:200px;overflow-y:auto;">
+          <p style="margin:0 0 10px;"><strong>IMPORTANT — READ BEFORE PROCEEDING</strong></p>
+          <p style="margin:0 0 10px;">This Policy Template License Agreement ("Agreement") is entered into between ClearanceIQ Inc. ("Licensor") and the purchasing organization ("Licensee") identified by the company name and contact information provided in Step 1.</p>
+          <p style="margin:0 0 7px;"><strong>1. Grant of License.</strong> Subject to Licensee's payment of the applicable license fee and compliance with the terms of this Agreement, Licensor grants Licensee a limited, non-exclusive, non-transferable license to use the security policy templates ("Templates") solely for Licensee's own internal cybersecurity compliance purposes.</p>
+          <p style="margin:0 0 7px;"><strong>2. Restrictions.</strong> Licensee shall NOT: (a) copy, reproduce, or distribute the Templates to any third party, whether for compensation or otherwise; (b) resell, sublicense, rent, lease, or transfer the Templates or any rights therein; (c) use the Templates or their contents as training data for any artificial intelligence, machine learning, or large language model system; (d) remove, alter, or obscure any proprietary notices, copyright markings, or attributions from the Templates; or (e) use the Templates to create competing compliance products or services.</p>
+          <p style="margin:0 0 7px;"><strong>3. Intellectual Property.</strong> The Templates are and shall remain the exclusive property of ClearanceIQ Inc. and are protected by copyright, trade secret, and other applicable intellectual property laws. This Agreement does not transfer any ownership rights to Licensee.</p>
+          <p style="margin:0 0 7px;"><strong>4. No Warranty.</strong> The Templates are provided as a compliance aid. Licensee is solely responsible for reviewing, customizing, and implementing policies appropriate for their organization and specific threat environment. ClearanceIQ Inc. does not guarantee CMMC certification outcomes.</p>
+          <p style="margin:0 0 7px;"><strong>5. Enforcement.</strong> Violation of these terms constitutes copyright infringement and breach of contract, and may result in immediate license revocation, civil liability, and injunctive relief without bond.</p>
+          <p style="margin:0;"><strong>6. Governing Law.</strong> This Agreement shall be governed by the laws of the State of Delaware, USA, without regard to its conflict-of-law provisions.</p>
+        </div>
+
+        <!-- Checkboxes -->
+        <div style="display:grid;gap:9px;margin-bottom:18px;">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px 12px;background:#F8FAFC;border-radius:8px;border:1px solid var(--border);">
+            <input type="checkbox" id="pg-agree-1" onchange="pgCheckAgreement()" style="margin-top:2px;accent-color:var(--cyan);width:15px;height:15px;flex-shrink:0;"/>
+            <span style="font-size:12px;color:#374151;line-height:1.55;">I agree to use these templates <strong>for internal use only</strong> within my organization and will not distribute them to any third party.</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px 12px;background:#F8FAFC;border-radius:8px;border:1px solid var(--border);">
+            <input type="checkbox" id="pg-agree-2" onchange="pgCheckAgreement()" style="margin-top:2px;accent-color:var(--cyan);width:15px;height:15px;flex-shrink:0;"/>
+            <span style="font-size:12px;color:#374151;line-height:1.55;">I will <strong>NOT use these templates or their outputs as AI training data</strong>, nor feed them into any large language model, AI, or machine learning system.</span>
+          </label>
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px 12px;background:#F8FAFC;border-radius:8px;border:1px solid var(--border);">
+            <input type="checkbox" id="pg-agree-3" onchange="pgCheckAgreement()" style="margin-top:2px;accent-color:var(--cyan);width:15px;height:15px;flex-shrink:0;"/>
+            <span style="font-size:12px;color:#374151;line-height:1.55;">I am authorized to sign on behalf of <strong id="pg-agree-co">[my organization]</strong> and accept full responsibility for how these templates are used within my organization.</span>
+          </label>
+        </div>
+
+        <!-- Beta / promo code -->
+        <div style="border-top:1px solid var(--border);padding-top:16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:9px;">Beta / Promo Code</div>
+          <div style="display:flex;gap:8px;margin-bottom:7px;">
+            <input class="form-input" id="pg-promo" placeholder="Enter beta or promo code" style="flex:1;font-size:13px;padding:8px 12px;" oninput="pgCheckPromo(this.value)"/>
+            <button onclick="pgRedeemCode()" style="padding:8px 18px;background:#4F46E5;color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;">Apply Code</button>
+          </div>
+          <div id="pg-promo-msg" style="font-size:11px;min-height:14px;color:#94A3B8;"></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+        <button onclick="pgGoStep(1)" style="padding:13px;background:white;color:#374151;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">← Back</button>
+        <button id="pg-pay-btn" onclick="pgProceedToPayment()" disabled style="padding:13px;background:var(--cyan);color:var(--navy);border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:not-allowed;font-family:'Inter',sans-serif;opacity:.4;">Proceed to Payment →</button>
+      </div>
+      <div style="text-align:center;font-size:11px;color:#94A3B8;">🔒 Payments processed securely via Stripe · Policy documents delivered instantly upon confirmation</div>
+    </div>
+
+    <!-- ── STEP 3: Download ───────────────────────────────────────────────── -->
+    <div id="pg-s3" style="display:none;">
+      <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:36px;text-align:center;">
+        <div style="font-size:56px;margin-bottom:14px;">✅</div>
+        <div style="font-size:26px;font-weight:900;color:var(--navy);font-family:'Barlow Condensed','Inter',sans-serif;margin-bottom:8px;">Policies Ready for Download</div>
+        <p style="font-size:13px;color:var(--slate);margin-bottom:20px;">
+          <span id="pg-dl-count">14</span> NIST SP 800-171 security policy templates personalized for
+          <strong id="pg-dl-company">[Your Company]</strong>.
+          Generate and save as PDF, or print directly.
+        </p>
+
+        <div id="pg-dl-list" style="text-align:left;background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:20px;max-height:190px;overflow-y:auto;font-size:11px;">
+          <!-- populated by pgInitStep3() -->
+        </div>
+
+        <button onclick="pgGenerateAndDownload()" style="width:100%;padding:16px;background:linear-gradient(135deg,#059669,#047857);color:white;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:10px;">
+          🛡️ Generate &amp; Download All Policies →
+        </button>
+        <div style="font-size:11px;color:#94A3B8;margin-bottom:16px;">Opens in a new tab · File → Print → Save as PDF</div>
+
+        <div style="padding:11px 14px;background:#FEF3C7;border:1px solid #FCD34D;border-radius:8px;font-size:11px;color:#78350F;text-align:left;">
+          <strong>⚠ License Reminder:</strong> These documents are licensed for internal use by your organization only. Redistribution, resale, or use as AI training data is prohibited under your ClearanceIQ license agreement.
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
 </div>
 
 <footer>
@@ -1261,6 +1468,12 @@ const STRIPE = {
   bundle:   'https://buy.stripe.com/9B6eV74wE3hH2wvaY05ZC07',   // $699 one-time — BUNDLE SSP+POA&M+Policies
   sustain:  'https://buy.stripe.com/6oUbIV3sA5pP7QPgik5ZC08',   // $2,400/yr — SUSTAIN Annual Recertification
   redteam:  'https://buy.stripe.com/28EbIV5AIcSh6ML9TW5ZC09',   // $499 one-time — AI RED TEAM Add-on
+};
+// ── POLICY GENERATOR STRIPE LINKS ────────────────────────────────────────
+// TODO: Create these products in your Stripe dashboard, then replace the placeholder URLs
+const PG_STRIPE = {
+  all_14: 'REPLACE_WITH_STRIPE_URL_ALL_14_POLICIES',   // $2,999 — all 14 policy templates
+  single:  'REPLACE_WITH_STRIPE_URL_SINGLE_POLICY',    // $299.99 — single policy template
 };
 // ── ANTHROPIC BACKEND ────────────────────────────────
 // Set ANTHROPIC_API_KEY in Netlify → Site settings → Environment variables
@@ -3902,6 +4115,17 @@ function cuiAckToggle(cb) {
       }, 350);
     }
 
+    // Policy Generator deep-link: ?mode=policies and ?pg_paid=1 (Stripe success return)
+    const mode = params.get('mode');
+    if(mode === 'policies') {
+      setTimeout(function() {
+        showScreen('screen-policy-gen');
+        if(params.get('pg_paid') === '1') {
+          pgRestoreAndUnlock();
+        }
+      }, 150);
+    }
+
     // Show welcome banner if arriving from ASSESS (ref=assess or score param present)
     if(ref === 'assess' || score) {
       const banner = document.getElementById('assess-welcome');
@@ -3922,6 +4146,1043 @@ function cuiAckToggle(cb) {
     }
   } catch(e) {}
 })();
+
+// ════════════════════════════════════════════════════════════════════════════
+// POLICY GENERATOR — stand-alone product
+// ════════════════════════════════════════════════════════════════════════════
+
+const pgState = {
+  company: { name:'', cage:'', contact:'', email:'', address:'' },
+  selection: 'all',
+  selected: new Set([0,1,2,3,4,5,6,7,8,9,10,11,12,13]),
+  agreed: false,
+  unlocked: false,
+  currentStep: 1
+};
+
+const PG_POLICIES = [
+  { id:'AC', name:'Access Control Policy',                       nist:'§3.1',  desc:'User access, least privilege, remote access, CUI flow control' },
+  { id:'AT', name:'Awareness & Training Policy',                 nist:'§3.2',  desc:'Security awareness and role-based training for CUI personnel' },
+  { id:'AU', name:'Audit & Accountability Policy',               nist:'§3.3',  desc:'Audit log generation, review, retention, and protection' },
+  { id:'CM', name:'Configuration Management Policy',             nist:'§3.4',  desc:'Baseline configurations, change control, least functionality' },
+  { id:'IA', name:'Identification & Authentication Policy',      nist:'§3.5',  desc:'MFA, password standards, authenticator lifecycle management' },
+  { id:'IR', name:'Incident Response Policy',                    nist:'§3.6',  desc:'Incident handling, 72-hr DFARS reporting, testing, lessons learned' },
+  { id:'MA', name:'Maintenance Policy',                          nist:'§3.7',  desc:'Controlled maintenance, remote maintenance tools, records' },
+  { id:'MP', name:'Media Protection Policy',                     nist:'§3.8',  desc:'CUI media marking, transport, sanitization, and disposal' },
+  { id:'PS', name:'Personnel Security Policy',                   nist:'§3.9',  desc:'Screening, termination, transfer, third-party personnel' },
+  { id:'PE', name:'Physical & Environmental Protection Policy',  nist:'§3.10', desc:'Physical access controls, visitor management, monitoring' },
+  { id:'RA', name:'Risk Assessment Policy',                      nist:'§3.11', desc:'Periodic risk assessments, vulnerability scanning, remediation' },
+  { id:'CA', name:'Security Assessment Policy',                  nist:'§3.12', desc:'Control assessments, POA&M management, continuous monitoring' },
+  { id:'SC', name:'System & Communications Protection Policy',   nist:'§3.13', desc:'Boundary protection, encryption in transit, network segmentation' },
+  { id:'SI', name:'System & Information Integrity Policy',       nist:'§3.14', desc:'Malware protection, patching, security alerts, file integrity' },
+];
+
+function pgInitPolicyList() {
+  const c = document.getElementById('pg-policy-list');
+  if(!c) return;
+  c.innerHTML = PG_POLICIES.map((p,i)=>`
+    <label style="display:flex;align-items:center;gap:9px;padding:7px 11px;border-bottom:1px solid #F1F5F9;cursor:pointer;font-size:11px;">
+      <input type="checkbox" id="pgpol-${i}" ${pgState.selected.has(i)?'checked':''}
+        onchange="pgTogglePolicy(${i})"
+        style="accent-color:var(--cyan);width:13px;height:13px;flex-shrink:0;"/>
+      <div style="flex:1;"><strong style="color:var(--navy);">${p.id}</strong><span style="color:#374151;"> — ${p.name}</span></div>
+      <span style="color:#94A3B8;font-weight:600;white-space:nowrap;">$299.99</span>
+    </label>
+  `).join('');
+}
+
+function pgTogglePolicy(i) {
+  if(pgState.selected.has(i)) pgState.selected.delete(i);
+  else pgState.selected.add(i);
+  pgUpdatePrice();
+}
+
+function pgSetSel(type) {
+  pgState.selection = type;
+  const aOpt=document.getElementById('pg-opt-all'), cOpt=document.getElementById('pg-opt-custom');
+  const rA=document.getElementById('pg-radio-all'), rC=document.getElementById('pg-radio-custom');
+  const lst=document.getElementById('pg-policy-list');
+  if(type==='all') {
+    pgState.selected=new Set([0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
+    if(aOpt){aOpt.style.borderColor='var(--cyan)';aOpt.style.background='#E0F7FD';}
+    if(cOpt){cOpt.style.borderColor='var(--border)';cOpt.style.background='white';}
+    if(rA) rA.style.border='5px solid var(--cyan)';
+    if(rC) rC.style.border='2px solid #CBD5E1';
+    if(lst) lst.style.display='none';
+  } else {
+    if(aOpt){aOpt.style.borderColor='var(--border)';aOpt.style.background='white';}
+    if(cOpt){cOpt.style.borderColor='var(--cyan)';cOpt.style.background='#E0F7FD';}
+    if(rA) rA.style.border='2px solid #CBD5E1';
+    if(rC) rC.style.border='5px solid var(--cyan)';
+    if(lst){lst.style.display='block'; pgInitPolicyList();}
+  }
+  pgUpdatePrice();
+}
+
+function pgUpdatePrice() {
+  const dp=document.getElementById('pg-price-display'), dc=document.getElementById('pg-count-display');
+  if(!dp) return;
+  if(pgState.selection==='all') {
+    dp.textContent='$2,999';
+    if(dc) dc.textContent='14 policy documents · Best Value';
+  } else {
+    const n=pgState.selected.size;
+    const t=(n*299.99).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    dp.textContent='$'+t;
+    if(dc) dc.textContent=n+' polic'+(n===1?'y':'ies')+' selected';
+  }
+}
+
+function pgS1Next() {
+  const name=(document.getElementById('pg-name')||{}).value?.trim()||'';
+  const contact=(document.getElementById('pg-contact')||{}).value?.trim()||'';
+  const email=(document.getElementById('pg-email')||{}).value?.trim()||'';
+  const err=document.getElementById('pg-s1-err');
+  if(!name||!contact||!email) {
+    if(err){err.style.display='block';err.textContent='Please fill in Company Name, Authorizing Official, and Email to continue.';}
+    return;
+  }
+  if(!email.includes('@')) {
+    if(err){err.style.display='block';err.textContent='Please enter a valid email address.';}
+    return;
+  }
+  if(pgState.selection==='custom'&&pgState.selected.size===0) {
+    if(err){err.style.display='block';err.textContent='Please select at least one policy.';}
+    return;
+  }
+  if(err) err.style.display='none';
+  pgState.company.name=name;
+  pgState.company.cage=(document.getElementById('pg-cage')||{}).value?.trim()||'';
+  pgState.company.contact=contact;
+  pgState.company.email=email;
+  pgState.company.address=(document.getElementById('pg-address')||{}).value?.trim()||'';
+  const coSpan=document.getElementById('pg-agree-co');
+  if(coSpan) coSpan.textContent=name;
+  try {
+    localStorage.setItem('cq_pg_state',JSON.stringify({
+      company:pgState.company,selection:pgState.selection,selected:[...pgState.selected]
+    }));
+  } catch(e){}
+  pgGoStep(2);
+}
+
+function pgGoStep(n) {
+  pgState.currentStep=n;
+  ['pg-s1','pg-s2','pg-s3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display=(i+1===n)?'block':'none';
+  });
+  [1,2,3].forEach(i=>{
+    const dot=document.getElementById('pgdot-'+i);
+    const lbl=document.getElementById('pglabel-'+i);
+    if(!dot) return;
+    if(i<n){ dot.style.background='#059669';dot.style.color='white'; }
+    else if(i===n){ dot.style.background='var(--cyan)';dot.style.color='var(--navy)'; }
+    else{ dot.style.background='rgba(255,255,255,.1)';dot.style.color='rgba(255,255,255,.35)'; }
+    if(lbl) lbl.style.color=(i===n)?'var(--cyan)':'rgba(255,255,255,.25)';
+  });
+  if(n===3) pgInitStep3();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pgCheckAgreement() {
+  const a=document.getElementById('pg-agree-1')?.checked&&
+           document.getElementById('pg-agree-2')?.checked&&
+           document.getElementById('pg-agree-3')?.checked;
+  pgState.agreed=!!a;
+  const btn=document.getElementById('pg-pay-btn');
+  if(btn){btn.disabled=!a;btn.style.opacity=a?'1':'.4';btn.style.cursor=a?'pointer':'not-allowed';}
+}
+
+function pgCheckPromo(val) {
+  const msg=document.getElementById('pg-promo-msg');
+  if(!msg) return;
+  if(!val){msg.textContent='';return;}
+  if(isBetaCode(val)) {
+    msg.innerHTML='<span style="color:#059669;font-weight:700;">✓ Valid beta code — policies will unlock at no charge</span>';
+  } else {
+    msg.innerHTML='<span style="color:#94A3B8;">Enter your assigned beta or promo code</span>';
+  }
+}
+
+function pgRedeemCode() {
+  const code=(document.getElementById('pg-promo')||{}).value||'';
+  const msg=document.getElementById('pg-promo-msg');
+  if(!isBetaCode(code)) {
+    if(msg) msg.innerHTML='<span style="color:#DC2626;font-weight:600;">Invalid code. Please check and try again.</span>';
+    return;
+  }
+  if(!pgState.agreed) {
+    if(msg) msg.innerHTML='<span style="color:#D97706;font-weight:600;">Please accept the license agreement above first.</span>';
+    return;
+  }
+  // Log redemption
+  fetch('https://formspree.io/f/xwvgkjvk',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      type:'PG_BETA_CODE_REDEEMED',
+      code:code.toUpperCase().trim(),
+      company:pgState.company.name,
+      contact:pgState.company.contact,
+      email:pgState.company.email,
+      policies:pgState.selection==='all'?'ALL_14':[...pgState.selected].map(i=>PG_POLICIES[i].id).join(','),
+      _subject:'🛡️ Policy Generator Beta: '+code.toUpperCase().trim()+' — '+pgState.company.name,
+      _replyto:pgState.company.email
+    })
+  }).catch(()=>{});
+  pgState.unlocked=true;
+  pgGoStep(3);
+}
+
+function pgProceedToPayment() {
+  if(!pgState.agreed) return;
+  try {
+    localStorage.setItem('cq_pg_state',JSON.stringify({
+      company:pgState.company,selection:pgState.selection,selected:[...pgState.selected]
+    }));
+  } catch(e){}
+  const baseReturn=window.location.origin+window.location.pathname+'?mode=policies&pg_paid=1';
+  const url=(pgState.selection==='all')?PG_STRIPE.all_14:PG_STRIPE.single;
+  if(!url||url.startsWith('REPLACE')) {
+    alert('Payment links are being configured. Beta testers: use your beta code above. For assistance, email support@clearanceiq.io.');
+    return;
+  }
+  window.location.href=url;
+}
+
+function pgRestoreAndUnlock() {
+  try {
+    const saved=JSON.parse(localStorage.getItem('cq_pg_state')||'null');
+    if(!saved) return;
+    pgState.company=saved.company||pgState.company;
+    pgState.selection=saved.selection||'all';
+    pgState.selected=new Set(saved.selected||[0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
+    pgState.unlocked=true;
+    pgState.agreed=true;
+  } catch(e){}
+  pgGoStep(3);
+}
+
+function pgInitStep3() {
+  const co=pgState.company.name||'[Your Company]';
+  const pols=pgGetSelectedPolicies();
+  const n=pols.length;
+  const dlCo=document.getElementById('pg-dl-company');
+  const dlCt=document.getElementById('pg-dl-count');
+  const dlLst=document.getElementById('pg-dl-list');
+  if(dlCo) dlCo.textContent=co;
+  if(dlCt) dlCt.textContent=n;
+  if(dlLst) {
+    dlLst.innerHTML=pols.map((p,i)=>`
+      <div style="display:flex;align-items:center;gap:7px;padding:5px 0;${i<n-1?'border-bottom:1px solid #F1F5F9;':''}">
+        <span>🛡️</span>
+        <div style="flex:1;"><span style="font-weight:700;color:var(--navy);">${i+1}. ${p.name}</span>
+        <span style="color:#94A3B8;margin-left:6px;">NIST SP 800-171 ${p.nist}</span></div>
+        <span style="font-size:9px;padding:2px 5px;background:#ECFDF5;color:#065F46;border-radius:3px;font-weight:700;">READY</span>
+      </div>
+    `).join('');
+  }
+}
+
+function pgGetSelectedPolicies() {
+  if(pgState.selection==='all') return PG_POLICIES;
+  return PG_POLICIES.filter((_,i)=>pgState.selected.has(i));
+}
+
+function pgGenerateAndDownload() {
+  const pols=pgGetSelectedPolicies();
+  const c=pgState.company;
+  const html=pgBuildFullHTML(c,pols);
+  const win=window.open('','_blank');
+  if(!win) {
+    alert('Please allow pop-ups for this site to generate your policy documents.\n\nIn Chrome: click the pop-up blocked icon in the address bar → Always allow pop-ups from this site.');
+    return;
+  }
+  win.document.write(html);
+  win.document.close();
+}
+
+function pgBuildFullHTML(c, pols) {
+  const today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const co=c.name||'Your Organization';
+  const cage=c.cage||'';
+  const contact=c.contact||'Authorized Signatory';
+  const address=c.address||'';
+  const count=pols.length;
+  function polId(id){
+    const pfx=(co.replace(/[^A-Z0-9]/gi,'').substring(0,6)||'ORG').toUpperCase();
+    return pfx+'-POL-'+id+'-001';
+  }
+  const tocRows=pols.map((p,i)=>`
+    <tr>
+      <td style="padding:7px 8px;font-size:11pt;">${String(i+1).padStart(2,'0')}.</td>
+      <td style="padding:7px 8px;font-size:11pt;font-weight:600;">${p.name}</td>
+      <td style="padding:7px 8px;font-size:9pt;color:#64748B;">NIST SP 800-171 ${p.nist}</td>
+      <td style="padding:7px 8px;font-size:9pt;color:#64748B;">${polId(p.id)}</td>
+    </tr>`).join('');
+  const policyPages=pols.map((p,i)=>pgBuildPolicyPage(p,i+1,count,co,cage,contact,address,today,polId(p.id))).join('\n');
+
+  return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Security Policy Package — ${co}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',Arial,sans-serif;font-size:11pt;color:#111;background:#F4F7FB;}
+@media print{body{background:white;}.no-print{display:none!important;}.pg-cover,.pg-toc,.pg-policy{page-break-before:always;}.pg-cover{page-break-before:auto;}@page{size:letter;margin:.85in;}}
+.no-print{position:sticky;top:0;background:#070F1E;padding:11px 24px;display:flex;align-items:center;gap:14px;z-index:100;border-bottom:3px solid #00C8F0;}
+.print-btn{background:#00C8F0;color:#070F1E;border:none;padding:9px 22px;border-radius:6px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;}
+.pg-cover,.pg-toc,.pg-policy{max-width:7.5in;margin:20px auto;padding:44px;background:white;box-shadow:0 2px 8px rgba(0,0,0,.08);border-radius:4px;}
+h1{font-size:17pt;font-weight:900;color:#070F1E;}h2{font-size:12pt;font-weight:800;color:#070F1E;margin:18px 0 7px;border-bottom:2px solid #E2E8F0;padding-bottom:5px;}h3{font-size:10.5pt;font-weight:700;color:#374151;margin:13px 0 5px;}
+p{margin-bottom:9px;line-height:1.65;}ul{padding-left:20px;margin-bottom:9px;}li{line-height:1.65;margin-bottom:4px;}
+.meta-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:10pt;}
+.meta-table td{padding:5px 9px;border:1px solid #CBD5E1;}.meta-table td:nth-child(odd){background:#F8FAFC;font-weight:700;color:#374151;width:135px;}
+.sig-block{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:28px;padding-top:18px;border-top:1px solid #CBD5E1;}
+.sig-line{border-top:1px solid #666;padding-top:5px;font-size:9pt;color:#64748B;margin-top:28px;}
+.footer-bar{margin-top:18px;padding:7px 11px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:4px;font-size:9pt;color:#94A3B8;text-align:center;}
+.notice{background:#FFF7ED;border:1px solid #FED7AA;border-radius:6px;padding:9px 13px;margin:11px 0;font-size:10pt;color:#9A3412;}
+</style>
+</head>
+<body>
+<div class="no-print">
+  <div style="color:white;font-size:13px;font-weight:700;">🛡️ ${co} — Security Policy Package (${count} Polic${count===1?'y':'ies'})</div>
+  <button class="print-btn" onclick="window.print()">🖨️ Save as PDF / Print</button>
+  <div style="color:#607090;font-size:11px;margin-left:auto;">File → Print → Choose "Save as PDF" in destination</div>
+</div>
+
+<!-- COVER PAGE -->
+<div class="pg-cover" style="min-height:9.5in;display:flex;flex-direction:column;border:2px solid #070F1E;">
+  <div style="flex:1;">
+    <div style="font-size:9pt;letter-spacing:3px;text-transform:uppercase;color:#94A3B8;margin-bottom:48px;">CONTROLLED — INTERNAL USE ONLY</div>
+    <div style="font-size:9pt;color:#64748B;margin-bottom:12px;">NIST SP 800-171 Rev 2 &nbsp;|&nbsp; DFARS 252.204-7012 &nbsp;|&nbsp; CMMC Level 2</div>
+    <div style="font-size:36pt;font-weight:900;line-height:1.1;color:#070F1E;margin-bottom:48px;">Security Policy<br/>Package</div>
+    <div style="font-size:18pt;font-weight:800;color:#0077A8;margin-bottom:4px;">${co}</div>
+    ${cage?`<div style="font-size:11pt;color:#64748B;margin-bottom:24px;">CAGE Code: ${cage}</div>`:'<div style="margin-bottom:24px;"></div>'}
+    <div style="font-size:11pt;color:#374151;line-height:2.1;margin-bottom:48px;">
+      <strong>Authorized By:</strong> ${contact}<br/>
+      ${address?`<strong>Address:</strong> ${address}<br/>`:''}
+      <strong>Effective Date:</strong> ${today}<br/>
+      <strong>Document Version:</strong> 1.0 — Initial Release<br/>
+      <strong>Classification:</strong> Internal Use Only
+    </div>
+    <div style="border-left:4px solid #00C8F0;background:#E0F7FD;padding:12px 16px;border-radius:0 8px 8px 0;">
+      <div style="font-size:10pt;font-weight:700;color:#0077A8;margin-bottom:4px;">This Package Contains ${count} Security Polic${count===1?'y':'ies'}</div>
+      <div style="font-size:9pt;color:#374151;">Covering ${pols.map(p=>p.id).join(', ')} control families per NIST SP 800-171 Rev 2</div>
+    </div>
+  </div>
+  <div style="margin-top:auto;padding-top:28px;border-top:2px solid #070F1E;">
+    <div style="font-size:9pt;color:#94A3B8;margin-bottom:4px;">Generated by ClearanceIQ™ CERTIFY &nbsp;|&nbsp; Patent Pending &nbsp;|&nbsp; ${today}</div>
+    <div style="font-size:9pt;color:#DC2626;font-weight:700;margin-top:8px;">⚠ LICENSE NOTICE: These documents are licensed for internal use by ${co} only. Redistribution, resale, or use as AI training data is prohibited under your ClearanceIQ Policy Template License Agreement.</div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="pg-toc">
+  <div style="font-size:9pt;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">Table of Contents</div>
+  <h1 style="margin-bottom:22px;">Security Policy Package</h1>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead><tr style="border-bottom:2px solid #E2E8F0;background:#F8FAFC;">
+      <th style="padding:7px;text-align:left;font-size:9pt;color:#64748B;">#</th>
+      <th style="padding:7px;text-align:left;font-size:9pt;color:#64748B;">Policy Document</th>
+      <th style="padding:7px;text-align:left;font-size:9pt;color:#64748B;">NIST Reference</th>
+      <th style="padding:7px;text-align:left;font-size:9pt;color:#64748B;">Policy ID</th>
+    </tr></thead>
+    <tbody>${tocRows}</tbody>
+  </table>
+  <div style="margin-top:28px;padding:13px;background:#F0F4FF;border:1px solid #C7D2FE;border-radius:8px;">
+    <div style="font-size:10pt;font-weight:700;color:#3730A3;margin-bottom:4px;">How to Use This Package</div>
+    <div style="font-size:10pt;color:#374151;line-height:1.65;">
+      1. Review each policy with your Authorizing Official and IT team.<br/>
+      2. Customize any fields in [brackets] with your specific implementation details.<br/>
+      3. Have your Authorizing Official sign each policy at the signature block.<br/>
+      4. Place signed policies in your CMMC compliance binder and reference them in your SSP.<br/>
+      5. Review and re-attest all policies annually or upon significant system changes.
+    </div>
+  </div>
+</div>
+
+${policyPages}
+
+</body>
+</html>`;
+}
+
+function pgBuildPolicyPage(p, num, total, co, cage, contact, address, today, polId) {
+  const content = pgPolicyContent(p.id, co, contact);
+  return `
+<div class="pg-policy">
+  <div style="font-size:9pt;color:#94A3B8;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Policy ${num} of ${total} &nbsp;|&nbsp; ${co.toUpperCase()} &nbsp;|&nbsp; INTERNAL USE ONLY</div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:3px solid #070F1E;gap:14px;">
+    <div>
+      <div style="font-size:9.5pt;font-weight:700;color:#0077A8;margin-bottom:3px;">NIST SP 800-171 Rev 2 ${p.nist}</div>
+      <h1>${p.name}</h1>
+    </div>
+    <div style="text-align:right;flex-shrink:0;">
+      <div style="font-size:9pt;color:#94A3B8;">Policy ID</div>
+      <div style="font-size:10.5pt;font-weight:800;color:#374151;">${polId}</div>
+    </div>
+  </div>
+  <table class="meta-table">
+    <tr><td>Effective Date</td><td>${today}</td><td>Version</td><td>1.0 — Initial Release</td></tr>
+    <tr><td>Organization</td><td>${co}${cage?' (CAGE: '+cage+')':''}</td><td>Review Cycle</td><td>Annual (or upon significant change)</td></tr>
+    <tr><td>Applies To</td><td>All personnel accessing CUI or CUI systems</td><td>Authorized By</td><td>${contact}</td></tr>
+    <tr><td>NIST Reference</td><td>SP 800-171 Rev 2 ${p.nist}</td><td>DFARS Reference</td><td>252.204-7012</td></tr>
+  </table>
+  ${content}
+  <div class="sig-block">
+    <div><div class="sig-line">Authorized Official Signature</div></div>
+    <div><div class="sig-line">Printed Name &amp; Title</div></div>
+    <div><div class="sig-line">Date Signed</div></div>
+  </div>
+  <div class="footer-bar">${co} &nbsp;|&nbsp; ${p.name} &nbsp;|&nbsp; ${polId} &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; ${today} &nbsp;|&nbsp; INTERNAL USE ONLY &nbsp;|&nbsp; Generated by ClearanceIQ™</div>
+</div>`;
+}
+
+function pgPolicyContent(id, co, contact) {
+  const policies = {
+'AC': `
+<h2>1. Purpose</h2>
+<p>This Access Control Policy establishes requirements for controlling logical and physical access to ${co}'s information systems and data, with specific focus on systems that process, store, or transmit Controlled Unclassified Information (CUI). This policy supports compliance with NIST SP 800-171 Rev 2 §3.1 under DFARS 252.204-7012.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} employees, contractors, vendors, and third-party users who access organizational information systems or CUI. It covers all systems — on-premises, cloud-hosted, and hybrid — that process, store, or transmit CUI.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Account Management (§3.1.1, §3.1.2)</h3>
+<ul>
+<li>Access to ${co} information systems shall be granted only to authorized users with a documented, approved business need.</li>
+<li>All user accounts shall be uniquely identified; shared credentials are prohibited for any system containing CUI.</li>
+<li>User account privileges shall be limited to the minimum necessary to perform assigned duties (principle of least privilege).</li>
+<li>User access rights shall be reviewed quarterly; inactive accounts shall be disabled after 30 consecutive days of inactivity.</li>
+<li>Terminated or transferred personnel shall have system access revoked within 24 hours of departure or role change.</li>
+</ul>
+<h3>3.2 CUI Data Flow Control (§3.1.3)</h3>
+<ul>
+<li>CUI shall not flow to unauthorized systems, networks, or external parties without written authorization from the ISSO or designated data owner.</li>
+<li>Transfers of CUI to external parties shall be encrypted and accompanied by a data-sharing or non-disclosure agreement.</li>
+<li>${co} shall implement technical controls (e.g., DLP solutions or equivalent monitoring) to enforce CUI flow restrictions where feasible.</li>
+</ul>
+<h3>3.3 Separation of Duties and Least Privilege (§3.1.4–§3.1.6)</h3>
+<ul>
+<li>Duties shall be separated to prevent any single individual from having the ability to both create and approve critical actions (e.g., access provisioning, financial transactions).</li>
+<li>Privileged accounts shall be distinct from standard user accounts and used only when elevated access is required for a specific task.</li>
+<li>Non-privileged users shall not access privileged functions; all privileged function executions shall be logged in the audit system.</li>
+</ul>
+<h3>3.4 Remote Access (§3.1.12–§3.1.14)</h3>
+<ul>
+<li>Remote access to ${co} systems containing CUI shall require multi-factor authentication (MFA) for every session.</li>
+<li>All remote access sessions shall be encrypted using TLS 1.2 or higher, or VPN with equivalent encryption strength.</li>
+<li>Remote access sessions shall be monitored and logged; inactive sessions shall terminate automatically after 30 minutes of inactivity.</li>
+<li>Unauthorized remote access software (e.g., personal remote desktop tools not approved by IT) is prohibited on CUI systems.</li>
+</ul>
+<h3>3.5 Failed Login and Session Controls (§3.1.8)</h3>
+<ul>
+<li>Systems shall lock accounts after a maximum of 5 consecutive failed login attempts; accounts shall be unlocked by an administrator or after 15 minutes.</li>
+<li>Automatic session lock shall be initiated after 15 minutes of user inactivity on any CUI system.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>IT Administrator / ISSO:</strong> Maintain and enforce access control configurations; conduct quarterly access reviews; process all provisioning and de-provisioning requests within 24 hours.</li>
+<li><strong>Managers / Supervisors:</strong> Approve access requests for direct reports; notify IT Security within 24 hours of personnel changes, transfers, or terminations.</li>
+<li><strong>All Personnel:</strong> Use only their assigned credentials; never share passwords or allow unauthorized individuals to use their accounts or sessions.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Violations of this policy may result in disciplinary action up to and including termination of employment or contract, as well as potential civil or criminal liability under applicable federal law including 18 U.S.C. § 1030 (Computer Fraud and Abuse Act) and the False Claims Act (31 U.S.C. § 3729).</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed and reauthorized annually by ${contact} or the designated ISSO, and updated upon significant changes to ${co}'s systems, organizational structure, or applicable regulations.</p>`,
+
+'AT': `
+<h2>1. Purpose</h2>
+<p>This Awareness and Training Policy establishes requirements to ensure that all ${co} personnel who access, handle, or manage Controlled Unclassified Information (CUI) or CUI systems are adequately trained on their security responsibilities. This policy supports compliance with NIST SP 800-171 Rev 2 §3.2.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} employees, contractors, interns, and any other personnel who have access to ${co}'s information systems or CUI, including remote workers and third-party personnel.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Security Awareness Training (§3.2.1)</h3>
+<ul>
+<li>All personnel with access to CUI or CUI systems shall complete security awareness training upon hire and at least annually thereafter.</li>
+<li>Training shall cover: CUI identification and handling, password security, phishing recognition, acceptable use, incident reporting procedures, and social engineering threats.</li>
+<li>Training completion records shall be maintained for a minimum of three (3) years and made available for CMMC assessment upon request.</li>
+<li>Personnel who fail to complete required training within the designated deadline shall have their CUI system access suspended until training is completed.</li>
+</ul>
+<h3>3.2 Role-Based Security Training (§3.2.2)</h3>
+<ul>
+<li>Personnel with elevated security responsibilities (IT administrators, ISSOs, system owners, incident responders) shall receive role-specific security training prior to assuming those responsibilities.</li>
+<li>Role-based training shall be refreshed annually or when significant changes occur to the system, threat landscape, or the individual's responsibilities.</li>
+<li>Training content shall be updated as needed to address emerging threats, new compliance requirements, or identified security gaps.</li>
+</ul>
+<h3>3.3 Insider Threat Awareness (§3.2.1)</h3>
+<ul>
+<li>All personnel shall receive insider threat awareness training as part of annual security awareness, covering recognition of potential indicators and reporting procedures.</li>
+<li>${co} shall maintain a mechanism for personnel to report suspicious activity or potential insider threats to the ISSO or security team without fear of retaliation.</li>
+</ul>
+<h3>3.4 Phishing Simulation and Testing</h3>
+<ul>
+<li>${co} shall conduct simulated phishing exercises at least quarterly to assess personnel awareness and identify training needs.</li>
+<li>Personnel who click on simulated phishing links shall receive immediate remedial training and be noted in the training records.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>ISSO / Security Manager:</strong> Develop, maintain, and schedule all security awareness and role-based training programs; track completion; maintain training records.</li>
+<li><strong>Human Resources:</strong> Coordinate new-hire training enrollment; notify IT Security of onboarding and offboarding events.</li>
+<li><strong>All Personnel:</strong> Complete required training within designated timelines; apply training principles in daily work activities; report security concerns to the ISSO.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Failure to complete required security awareness or role-based training may result in suspension of CUI system access and disciplinary action in accordance with ${co}'s personnel policies and applicable law.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed and updated annually by ${contact} or the designated ISSO, and whenever significant changes in threat environment, regulatory requirements, or organizational structure occur.</p>`,
+
+'AU': `
+<h2>1. Purpose</h2>
+<p>This Audit and Accountability Policy establishes requirements for the creation, review, protection, and retention of audit records to enable the detection, analysis, and investigation of security events affecting ${co}'s information systems containing Controlled Unclassified Information (CUI). This policy supports compliance with NIST SP 800-171 Rev 2 §3.3.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} information systems, applications, and infrastructure components that process, store, or transmit CUI, including cloud-hosted environments and third-party systems where ${co} has contractual rights to audit log data.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Audit Log Generation (§3.3.1)</h3>
+<ul>
+<li>All systems processing CUI shall be configured to generate audit records for the following events: successful and failed login attempts, privilege escalation, account creation/modification/deletion, data access and export, configuration changes, and system start-up and shutdown.</li>
+<li>Audit records shall include at minimum: user identifier, event type, date and time (UTC), source IP address or terminal, and event outcome (success/failure).</li>
+<li>Systems unable to generate audit logs shall not be used to process CUI without compensating controls approved in writing by the ISSO.</li>
+</ul>
+<h3>3.2 Audit Log Protection (§3.3.1, §3.3.2)</h3>
+<ul>
+<li>Audit logs shall be stored in a write-protected, centrally managed repository separate from the systems being audited.</li>
+<li>Access to audit logs shall be restricted to the ISSO and designated security personnel; standard users shall not have the ability to modify or delete audit records.</li>
+<li>Audit log integrity shall be protected through technical controls (e.g., digital signatures, write-once storage, or SIEM forwarding).</li>
+</ul>
+<h3>3.3 Audit Log Review and Retention (§3.3.1, §3.3.2)</h3>
+<ul>
+<li>The ISSO or designated personnel shall review audit logs at least weekly for anomalies, unauthorized access attempts, and policy violations.</li>
+<li>Automated alerting shall be configured for high-priority events including: repeated failed logins, unauthorized privilege use, access outside of normal business hours, and large data exports.</li>
+<li>Audit logs shall be retained for a minimum of 90 days online (immediately accessible) and 12 months in archival storage.</li>
+<li>Following any confirmed or suspected security incident, relevant audit logs shall be preserved for the duration of the investigation and any resulting legal proceedings.</li>
+</ul>
+<h3>3.4 Audit Log Capacity and Continuity</h3>
+<ul>
+<li>Audit log storage capacity shall be monitored to prevent log loss due to storage exhaustion; alerts shall be triggered at 80% capacity utilization.</li>
+<li>In the event of audit log system failure, the ISSO shall be notified within 4 hours, and the incident shall be documented in the POA&M.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>ISSO / IT Security:</strong> Configure audit log collection; conduct weekly log reviews; manage log storage and retention; investigate flagged events.</li>
+<li><strong>IT Administrators:</strong> Maintain audit-enabled system configurations; ensure log forwarding to central repository; alert ISSO of system events affecting log integrity.</li>
+<li><strong>All Personnel:</strong> Understand that all system activities on ${co} networks are subject to monitoring and audit; report anomalies to IT Security.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Unauthorized modification, deletion, or disabling of audit log functionality is a serious security violation and may result in disciplinary action, contract termination, and reporting to appropriate authorities. All audit log actions are themselves subject to logging.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and the ISSO, and updated following any significant audit-related incident, regulatory change, or system architecture change.</p>`,
+
+'CM': `
+<h2>1. Purpose</h2>
+<p>This Configuration Management Policy establishes requirements for establishing and maintaining secure baseline configurations for ${co}'s information systems, controlling changes to those configurations, and limiting system functionality to only that which is required for mission operations. This policy supports compliance with NIST SP 800-171 Rev 2 §3.4.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all hardware, software, and network infrastructure components within ${co}'s information systems that process, store, or transmit Controlled Unclassified Information (CUI), including servers, workstations, networking equipment, cloud instances, and mobile devices.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Baseline Configurations (§3.4.1, §3.4.2)</h3>
+<ul>
+<li>${co} shall establish, document, and maintain baseline security configurations for all CUI-system components. Baselines shall align with DISA STIGs or CIS Benchmarks where applicable.</li>
+<li>Baseline configurations shall specify: operating system version, installed software with approved versions, security settings (firewall rules, authentication settings, logging parameters), and network configuration.</li>
+<li>Deviations from approved baseline configurations shall require documented justification and ISSO approval.</li>
+<li>Configuration baselines shall be reviewed and updated at least annually and following significant system changes.</li>
+</ul>
+<h3>3.2 Change Control (§3.4.3, §3.4.4)</h3>
+<ul>
+<li>All changes to CUI system configurations, including software installation and hardware modifications, shall follow a documented change control process with ISSO approval prior to implementation.</li>
+<li>Emergency changes may be implemented without prior approval when necessary to protect system security, but shall be documented and reviewed by the ISSO within 24 hours of implementation.</li>
+<li>All configuration changes shall be logged and attributed to the individual who made the change.</li>
+</ul>
+<h3>3.3 Least Functionality (§3.4.6, §3.4.7)</h3>
+<ul>
+<li>${co} shall configure systems to provide only essential capabilities and shall explicitly prohibit or restrict the use of functions, ports, protocols, and services that are not required for mission operations.</li>
+<li>An approved software list (application whitelist) shall be maintained; unauthorized software is prohibited on CUI systems.</li>
+<li>Unused ports, protocols, and services shall be disabled on all CUI-processing systems. Exceptions require ISSO approval and documentation.</li>
+</ul>
+<h3>3.4 Configuration Scanning and Verification (§3.4.1)</h3>
+<ul>
+<li>Automated configuration compliance scans shall be performed at least quarterly on all CUI-processing systems, using approved scanning tools.</li>
+<li>Scan results shall be reviewed by the ISSO within 5 business days; critical findings shall be remediated within 30 days and high findings within 60 days.</li>
+<li>Persistent configuration deviations shall be tracked in the POA&amp;M until remediated.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>IT Administrators:</strong> Implement and maintain approved baseline configurations; submit and document all change requests; conduct configuration scans and report results to ISSO.</li>
+<li><strong>ISSO:</strong> Review and approve change requests and baseline deviations; oversee configuration scan results; update the POA&amp;M for unresolved findings.</li>
+<li><strong>All Personnel:</strong> Do not install unauthorized software or make unauthorized configuration changes to any ${co} CUI system.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Unauthorized configuration changes to CUI systems are a serious security violation. Personnel found making unapproved changes may face disciplinary action, contract termination, and reporting to appropriate authorities.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and the ISSO, and updated following significant changes to ${co}'s infrastructure or applicable regulatory requirements.</p>`,
+
+'IA': `
+<h2>1. Purpose</h2>
+<p>This Identification and Authentication Policy establishes requirements to ensure that only authorized, properly identified, and authenticated individuals may access ${co}'s information systems containing Controlled Unclassified Information (CUI). This policy supports compliance with NIST SP 800-171 Rev 2 §3.5.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} employees, contractors, vendors, and system processes that require access to CUI systems. It covers user accounts, service accounts, privileged accounts, and all authentication mechanisms used to access CUI environments.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Unique Identification (§3.5.1)</h3>
+<ul>
+<li>All users accessing CUI systems shall be assigned a unique, individual account identifier. Shared or generic accounts are prohibited for systems containing CUI.</li>
+<li>System and service accounts shall be individually identified, assigned to a specific system or function, and inventoried by the ISSO.</li>
+<li>Guest and anonymous access to CUI systems is prohibited.</li>
+</ul>
+<h3>3.2 Password Requirements (§3.5.2, §3.5.3)</h3>
+<ul>
+<li>Passwords for CUI systems shall be a minimum of 12 characters and require a combination of upper and lowercase letters, numbers, and special characters.</li>
+<li>Passwords shall not contain the user's name, username, or common dictionary words. ${co} may implement a password complexity checker to enforce this requirement.</li>
+<li>Passwords shall be changed at least every 90 days for standard accounts and every 60 days for privileged accounts. Password history shall prevent reuse of the last 12 passwords.</li>
+<li>Temporary passwords issued to new users or during password resets shall expire upon first use.</li>
+<li>${co} shall prohibit transmission of unencrypted passwords. All password management interfaces shall use encrypted connections (TLS 1.2+).</li>
+</ul>
+<h3>3.3 Multi-Factor Authentication (§3.5.3)</h3>
+<ul>
+<li>Multi-factor authentication (MFA) is required for: all remote access to CUI systems, all privileged account logins, and all access to cloud-hosted CUI environments.</li>
+<li>Acceptable MFA methods include: hardware tokens (FIPS 140-2 validated preferred), authenticator apps (TOTP), PIV/CAC smart cards, or biometrics combined with a PIN or password.</li>
+<li>SMS-based one-time codes may be used as a temporary measure but shall be replaced with a stronger MFA method within [INSERT TIMELINE] months.</li>
+</ul>
+<h3>3.4 Authenticator Management (§3.5.4–§3.5.7)</h3>
+<ul>
+<li>Authenticators (passwords, tokens) shall be changed immediately upon evidence of compromise.</li>
+<li>Default authenticators supplied by hardware or software vendors shall be changed prior to deploying any system containing CUI.</li>
+<li>Privileged accounts shall be reviewed quarterly; accounts not used within 30 days shall be disabled.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>IT Administrators:</strong> Implement and enforce authentication requirements; manage account lifecycle; monitor for failed authentication events and report to ISSO.</li>
+<li><strong>ISSO:</strong> Review authentication configurations quarterly; approve exceptions to standard authentication requirements; maintain inventory of authenticator types in use.</li>
+<li><strong>All Personnel:</strong> Protect their credentials; never share passwords or authentication tokens; immediately report suspected account compromise to IT Security.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Sharing credentials, bypassing authentication controls, or installing unauthorized authentication mechanisms are serious violations subject to disciplinary action up to and including termination and referral to law enforcement.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and updated to reflect changes in authentication technology, threat landscape, and regulatory requirements.</p>`,
+
+'IR': `
+<h2>1. Purpose</h2>
+<p>This Incident Response Policy establishes the organizational capability to prepare for, detect, contain, eradicate, and recover from security incidents affecting ${co}'s information systems, with particular emphasis on incidents involving Controlled Unclassified Information (CUI). This policy supports compliance with NIST SP 800-171 Rev 2 §3.6 and mandatory reporting under DFARS 252.204-7012.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} employees, contractors, and third-party service providers involved in managing or responding to security incidents involving CUI systems. A security incident is defined as any actual or suspected unauthorized access, use, disclosure, modification, destruction of, or interference with ${co}'s information systems or CUI.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Incident Response Plan (§3.6.1)</h3>
+<ul>
+<li>${co} shall maintain a documented Incident Response Plan (IRP) that is reviewed and updated at least annually by the ISSO and relevant stakeholders.</li>
+<li>The IRP shall define: incident categories and severity levels, roles and responsibilities of the Incident Response Team (IRT), escalation procedures, communication protocols, evidence collection and preservation procedures, and recovery actions.</li>
+<li>The IRP shall be accessible to all IRT members and stored in a location accessible during a system outage.</li>
+</ul>
+<h3>3.2 DFARS Mandatory Reporting (§3.6.1)</h3>
+<ul>
+<li>Cyber incidents that affect a ${co} system containing or processing CUI, or that affect the ability to perform work under a DoD contract, shall be reported to the DoD via the DIBNet Portal (dibnet.dod.mil) within <strong>72 hours</strong> of discovery, as required by DFARS 252.204-7012.</li>
+<li>The contracting officer for the affected contract shall be notified concurrently with the DIBNet report.</li>
+<li>All supporting documentation (malware artifacts, system images, logs) shall be preserved for a minimum of 90 days after the incident report is submitted, and provided to DoD upon request.</li>
+</ul>
+<h3>3.3 Incident Detection and Response (§3.6.1, §3.6.2)</h3>
+<ul>
+<li>All personnel shall immediately report suspected security incidents to [INSERT INCIDENT HOTLINE / EMAIL, e.g., security@${co.toLowerCase().replace(/[^a-z0-9]/g,'')}.com] or by calling the ISSO directly.</li>
+<li>The IRT shall initiate response within 2 hours of a report for high-severity incidents (data breach, ransomware, confirmed intrusion) and within 24 hours for medium/low-severity events.</li>
+<li>Containment actions shall be taken as quickly as possible to limit the scope and impact of the incident while preserving evidence for investigation.</li>
+<li>All incidents shall be logged in the incident tracking system with timelines, actions taken, and personnel involved.</li>
+</ul>
+<h3>3.4 Post-Incident Review (§3.6.2)</h3>
+<ul>
+<li>A post-incident review (lessons learned) shall be conducted within 10 business days of closing any high or critical severity incident.</li>
+<li>Findings from post-incident reviews shall be incorporated into updates to the IRP, training materials, and POA&amp;M as applicable.</li>
+</ul>
+<h3>3.5 Incident Response Testing (§3.6.2)</h3>
+<ul>
+<li>A tabletop exercise simulating a CUI-related security incident shall be conducted at least annually to validate the IRP and train IRT members.</li>
+<li>Exercise results shall be documented, and identified gaps shall be incorporated into IRP updates.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>ISSO / Incident Response Team Lead:</strong> Coordinate all incident response activities; manage DIBNet reporting; conduct post-incident reviews; maintain and update the IRP.</li>
+<li><strong>IT Administrators:</strong> Execute technical containment and eradication actions; preserve evidence; support forensic analysis as directed by ISSO.</li>
+<li><strong>All Personnel:</strong> Report all suspected security incidents immediately without attempting to investigate or remediate on their own; cooperate with IRT during investigations.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Failure to report a known or suspected security incident, or actions that impede incident response or evidence preservation, may result in disciplinary action, contract termination, and potential liability under federal law.</p>
+<h2>6. Policy Review</h2>
+<p>This policy and the associated Incident Response Plan shall be reviewed and updated at least annually by ${contact} and the ISSO, and immediately following any significant incident or change in regulatory requirements.</p>`,
+
+'MA': `
+<h2>1. Purpose</h2>
+<p>This Maintenance Policy establishes requirements to ensure that maintenance activities on ${co}'s information systems containing Controlled Unclassified Information (CUI) are performed in a controlled manner that protects the security and integrity of those systems. This policy supports compliance with NIST SP 800-171 Rev 2 §3.7.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all maintenance activities — planned and emergency — performed on hardware, software, and network components that are part of ${co}'s CUI environment, whether performed by internal staff, contractors, or third-party vendors.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Maintenance Personnel and Screening (§3.7.1, §3.7.5)</h3>
+<ul>
+<li>All maintenance personnel (internal or contracted) who require access to CUI systems shall be screened in accordance with ${co}'s Personnel Security Policy prior to being granted access.</li>
+<li>Maintenance personnel without required background screening shall be escorted by a cleared, authorized ${co} employee at all times while in areas containing CUI systems.</li>
+<li>A current list of authorized maintenance providers and their personnel shall be maintained by the ISSO.</li>
+</ul>
+<h3>3.2 Maintenance Authorization and Scheduling (§3.7.1)</h3>
+<ul>
+<li>All maintenance activities on CUI systems shall be authorized by the ISSO or IT Manager prior to commencement. Emergency maintenance shall be approved within 2 hours or as quickly as operationally feasible.</li>
+<li>Maintenance windows shall be communicated to affected users at least 48 hours in advance for planned maintenance and as soon as practicable for emergency maintenance.</li>
+<li>A maintenance log shall be maintained for each CUI system, documenting: date, work performed, personnel involved, and authorization reference.</li>
+</ul>
+<h3>3.3 Remote Maintenance Controls (§3.7.4, §3.7.5)</h3>
+<ul>
+<li>Remote maintenance of CUI systems shall be performed only through ${co}'s approved secure remote access solution (e.g., VPN with MFA) and shall require prior ISSO authorization.</li>
+<li>Remote maintenance sessions shall be logged, monitored in real time where feasible, and terminated immediately upon completion of maintenance.</li>
+<li>Remote maintenance sessions shall not be left unattended while connected to CUI systems.</li>
+<li>Vendor-provided remote maintenance tools (e.g., embedded remote access in OT/ICS equipment) shall be disabled when not in active use.</li>
+</ul>
+<h3>3.4 Maintenance Tools (§3.7.3)</h3>
+<ul>
+<li>Maintenance tools (diagnostic software, test equipment, laptops used for maintenance) shall be inventoried and controlled by IT administration.</li>
+<li>Maintenance tools brought into ${co} facilities by outside personnel shall be inspected by IT Security for malicious code or unauthorized software prior to use on CUI systems.</li>
+<li>Media containing diagnostic software shall be sanitized or verified malware-free prior to use on CUI systems.</li>
+</ul>
+<h3>3.5 Media Handling During Maintenance (§3.7.2)</h3>
+<ul>
+<li>CUI system components removed from the facility for off-site maintenance shall have all CUI sanitized from storage media prior to removal, in accordance with the Media Protection Policy.</li>
+<li>If sanitization prior to removal is not feasible, the removed components shall be treated as CUI and transported and handled accordingly.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>ISSO / IT Manager:</strong> Authorize all maintenance activities on CUI systems; maintain maintenance logs and authorized vendor lists; review remote maintenance sessions.</li>
+<li><strong>IT Administrators:</strong> Schedule and execute authorized maintenance; escort unauthorized maintenance personnel; inspect external maintenance tools; update system documentation post-maintenance.</li>
+<li><strong>All Personnel:</strong> Report unauthorized maintenance activity or unescorted maintenance personnel to IT Security immediately.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Unauthorized maintenance of CUI systems is a security violation subject to disciplinary action and potential reporting to contracting officers and law enforcement authorities.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and the ISSO, and updated following significant changes to maintenance practices or applicable regulations.</p>`,
+
+'MP': `
+<h2>1. Purpose</h2>
+<p>This Media Protection Policy establishes requirements for the proper handling, marking, storage, transport, sanitization, and disposal of digital and non-digital media containing Controlled Unclassified Information (CUI) at ${co}. This policy supports compliance with NIST SP 800-171 Rev 2 §3.8.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} employees, contractors, and third parties who handle media containing CUI. It covers all forms of media including: hard disk drives, solid-state drives, USB flash drives, optical media, mobile devices, laptops, printed documents, and backup tapes containing CUI.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Media Access Control (§3.8.1)</h3>
+<ul>
+<li>Access to media containing CUI shall be restricted to authorized personnel with a documented need-to-know. Unauthorized access to CUI media is prohibited.</li>
+<li>Digital media containing CUI shall be encrypted at rest using FIPS 140-2/3 validated encryption modules (e.g., AES-256).</li>
+<li>Portable digital media (USB drives, external hard drives, laptops) containing CUI shall be encrypted at all times.</li>
+</ul>
+<h3>3.2 CUI Marking (§3.8.2)</h3>
+<ul>
+<li>All media containing CUI shall be marked/labeled in accordance with the CUI Marking Handbook (CUI Program, NARA) prior to storage or distribution.</li>
+<li>Printed CUI documents shall be clearly marked with the CUI designation on the cover page and each page containing CUI.</li>
+<li>Electronic media shall be labeled on the physical media with the CUI designation where applicable.</li>
+</ul>
+<h3>3.3 Media Storage (§3.8.1)</h3>
+<ul>
+<li>CUI media shall be stored in physically secure locations with access controls (locked cabinets, locked rooms) restricting access to authorized personnel only.</li>
+<li>CUI media shall not be left unattended in public or shared areas. A clean desk policy shall be enforced for all areas where CUI is processed.</li>
+</ul>
+<h3>3.4 Media Transport (§3.8.3)</h3>
+<ul>
+<li>CUI media transported outside ${co} facilities shall be encrypted and accompanied by appropriate documentation (chain of custody, data transfer agreement).</li>
+<li>CUI media shall not be transported via personal vehicles, personal shipping accounts, or uncontrolled mail without prior ISSO authorization and appropriate protections.</li>
+<li>Lost or stolen CUI media shall be reported to the ISSO within 2 hours of discovery and treated as a security incident subject to incident response procedures.</li>
+</ul>
+<h3>3.5 Media Sanitization and Disposal (§3.8.4–§3.8.6)</h3>
+<ul>
+<li>All media containing CUI shall be sanitized prior to reuse, donation, sale, or disposal using methods consistent with NIST SP 800-88 (Guidelines for Media Sanitization).</li>
+<li>Acceptable sanitization methods include: DoD 5220.22-M overwrite for magnetic media, cryptographic erase for SSDs and encrypted media, and physical destruction (shredding, degaussing) for media that cannot be reliably sanitized.</li>
+<li>Sanitization shall be documented with a certificate of sanitization or destruction, retained for a minimum of 3 years.</li>
+<li>CUI on printed media shall be destroyed using a cross-cut shredder (DIN 66399 Level P-4 or higher) or by a certified document destruction vendor.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>IT Administration / ISSO:</strong> Maintain inventory of CUI media; oversee sanitization and disposal; maintain disposal records; approve media transport outside the facility.</li>
+<li><strong>All Personnel:</strong> Mark and store CUI media appropriately; use only organization-approved media for CUI; report lost or stolen CUI media immediately; not connect personal media to CUI systems without IT Security approval.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Improper handling, storage, transport, or disposal of CUI media may constitute a CUI security incident requiring mandatory reporting. Violations may result in disciplinary action, contract termination, and reporting to contracting officers.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and updated to reflect changes in technology, media types, and applicable regulatory requirements.</p>`,
+
+'PS': `
+<h2>1. Purpose</h2>
+<p>This Personnel Security Policy establishes requirements to reduce the risk of insider threats and unauthorized access to Controlled Unclassified Information (CUI) by ensuring that ${co} personnel are screened, managed, and separated from sensitive access in a controlled manner. This policy supports compliance with NIST SP 800-171 Rev 2 §3.9.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} employees, contractors, interns, and third-party personnel who have or will have access to CUI or CUI systems, including remote workers. It covers the full personnel lifecycle: screening, onboarding, role changes, and offboarding.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Personnel Screening (§3.9.1)</h3>
+<ul>
+<li>All candidates for positions that require access to CUI shall undergo a background investigation prior to being granted CUI access. At minimum, this shall include: criminal history check, employment verification, and identity verification.</li>
+<li>The scope of screening shall be commensurate with the sensitivity of the CUI to be accessed and the risk associated with the position.</li>
+<li>Re-screening shall be conducted for existing personnel when there is a significant change in their role, responsibilities, or when there is a reasonable basis for concern.</li>
+<li>Screening requirements for contractor and third-party personnel shall be established in relevant contracts and subcontracts.</li>
+</ul>
+<h3>3.2 CUI Handling Agreement</h3>
+<ul>
+<li>All personnel with CUI access shall sign a CUI Non-Disclosure Agreement (NDA) or equivalent acknowledgment documenting their responsibilities prior to receiving CUI access.</li>
+<li>CUI handling expectations and restrictions shall be communicated during onboarding and reinforced through annual security awareness training.</li>
+</ul>
+<h3>3.3 Personnel Transfer and Role Change (§3.9.2)</h3>
+<ul>
+<li>When a ${co} employee or contractor changes roles, their CUI system access shall be reviewed within 24 hours of the role change. Access inconsistent with the new role shall be revoked promptly.</li>
+<li>CUI access for employees on extended leave (medical, personal) shall be suspended for the duration of the leave period.</li>
+</ul>
+<h3>3.4 Personnel Termination (§3.9.2)</h3>
+<ul>
+<li>Upon notification of a voluntary or involuntary termination, all CUI system access shall be revoked within 24 hours (or immediately in cases of termination for cause).</li>
+<li>Departing personnel shall return all ${co} property including computers, media, tokens, and printed CUI materials on or before their last day.</li>
+<li>IT Security shall conduct an exit audit to verify removal of access and confirm no unauthorized data exfiltration prior to departure.</li>
+<li>Departing personnel shall be reminded of their ongoing confidentiality obligations under their employment agreement and any signed NDAs.</li>
+</ul>
+<h3>3.5 Insider Threat Awareness</h3>
+<ul>
+<li>${co} shall implement measures to detect and respond to potential insider threats, including monitoring of unusual access patterns on CUI systems.</li>
+<li>Personnel shall have a clearly communicated channel to report suspicious behavior without fear of retaliation (e.g., anonymous reporting mechanism to ISSO or HR).</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>Human Resources:</strong> Coordinate pre-employment screening; manage personnel onboarding/offboarding notifications to IT Security; maintain screening records.</li>
+<li><strong>ISSO / IT Security:</strong> Manage CUI system access provisioning and de-provisioning; conduct exit audits; monitor for insider threat indicators.</li>
+<li><strong>Managers/Supervisors:</strong> Notify HR and IT Security of role changes, leaves of absence, and terminations promptly; collect company property from departing personnel.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Violations of this policy, including failure to report required information about personnel changes or misuse of CUI access after role changes, may result in disciplinary action and reporting to appropriate authorities.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and HR, and updated to reflect changes in workforce practices, threat environment, or applicable regulations.</p>`,
+
+'PE': `
+<h2>1. Purpose</h2>
+<p>This Physical and Environmental Protection Policy establishes requirements to protect ${co}'s information systems, CUI, and facilities from unauthorized physical access, theft, tampering, environmental damage, and disruption of operations. This policy supports compliance with NIST SP 800-171 Rev 2 §3.10.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} facilities, work areas, and spaces where Controlled Unclassified Information (CUI) is processed, stored, or transmitted, including primary offices, remote work locations used for CUI, server rooms, and storage areas containing CUI media.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Physical Access Controls (§3.10.1, §3.10.2)</h3>
+<ul>
+<li>${co} shall implement physical access controls (badge readers, key locks, or equivalent) for all facilities and work areas where CUI is processed or stored.</li>
+<li>CUI processing areas, server rooms, and media storage locations shall require additional access controls beyond standard facility entry, with access restricted to personnel with a documented need.</li>
+<li>Physical access to CUI areas shall be logged (badge access logs, sign-in sheets, or equivalent), and logs shall be retained for a minimum of 90 days.</li>
+<li>Lost or stolen access credentials (badges, keys) shall be reported to facilities management and IT Security within 2 hours of discovery.</li>
+</ul>
+<h3>3.2 Visitor Control (§3.10.3)</h3>
+<ul>
+<li>Visitors entering CUI areas shall be escorted by an authorized ${co} employee at all times.</li>
+<li>A visitor log shall be maintained for all CUI areas, recording: visitor name, organization, purpose, authorized escort, and entry/exit times.</li>
+<li>Visitors shall not be left unattended with access to CUI systems, printed CUI, or CUI media.</li>
+</ul>
+<h3>3.3 Physical Security Monitoring (§3.10.1)</h3>
+<ul>
+<li>${co} shall implement physical security monitoring appropriate to the facility, which may include CCTV cameras, security guards, alarm systems, or equivalent controls.</li>
+<li>Physical security logs and monitoring data shall be reviewed periodically and following any security incident or anomaly.</li>
+<li>CUI work areas shall be positioned so that computer screens are not visible to unauthorized individuals (privacy screens, office arrangement).</li>
+</ul>
+<h3>3.4 Environmental Controls (§3.10.5)</h3>
+<ul>
+<li>Environmental controls (fire suppression, temperature/humidity control, uninterruptible power supply, surge protection) shall be in place for server rooms and locations with critical CUI system components.</li>
+<li>Environmental control systems shall be tested at least annually to verify proper operation.</li>
+<li>CUI systems shall be located away from areas susceptible to water damage, excessive heat, or other environmental hazards where feasible.</li>
+</ul>
+<h3>3.5 Clean Desk and CUI Workspace Policy</h3>
+<ul>
+<li>Employees shall not leave printed CUI or unlocked devices unattended in common areas, conference rooms, or other spaces accessible to unauthorized individuals.</li>
+<li>Computer screens displaying CUI shall be locked when the user is away from the workstation.</li>
+<li>Printed CUI documents shall be stored in locked containers when not in active use.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>Facilities Management:</strong> Maintain and test physical access control systems, environmental controls, and security monitoring equipment; manage physical access credentials.</li>
+<li><strong>ISSO / IT Security:</strong> Review physical access logs periodically; coordinate physical security improvements; manage visitor logging for IT areas.</li>
+<li><strong>All Personnel:</strong> Follow clean desk requirements; escort visitors in CUI areas; report unauthorized individuals, missing equipment, or physical security anomalies immediately.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Violations of this policy, including allowing unauthorized physical access to CUI areas, failing to escort visitors, or leaving CUI materials unsecured, may result in disciplinary action and reporting of any resulting incidents to contracting officers.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and updated following any physical security incident or significant change in facility layout, personnel, or applicable requirements.</p>`,
+
+'RA': `
+<h2>1. Purpose</h2>
+<p>This Risk Assessment Policy establishes requirements for ${co} to systematically identify, evaluate, and manage risks to the confidentiality, integrity, and availability of information systems containing Controlled Unclassified Information (CUI). This policy supports compliance with NIST SP 800-171 Rev 2 §3.11.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} information systems and organizational processes that process, store, or transmit CUI. Risk assessments shall consider threats originating from internal, external, and supply chain sources.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Risk Assessment Process (§3.11.1)</h3>
+<ul>
+<li>${co} shall conduct a formal risk assessment of all CUI-processing systems at least annually and whenever significant changes occur to the system, threat environment, or organizational mission.</li>
+<li>Risk assessments shall identify and document: information system boundaries and CUI assets, potential threats and threat sources, existing vulnerabilities, likelihood of exploitation, potential impact on CUI confidentiality/integrity/availability, and overall risk level (High/Medium/Low).</li>
+<li>Risk assessment results shall be documented in a Risk Assessment Report (RAR) and provided to the Authorizing Official for review.</li>
+</ul>
+<h3>3.2 Vulnerability Management (§3.11.2, §3.11.3)</h3>
+<ul>
+<li>Automated vulnerability scans of all CUI-processing systems shall be conducted at least quarterly using approved scanning tools (e.g., Nessus, Qualys, OpenVAS).</li>
+<li>Vulnerability scan results shall be reviewed by the ISSO within 5 business days of scan completion. Findings shall be categorized by severity (Critical, High, Medium, Low) using CVSS scoring.</li>
+<li>Remediation timelines shall be followed: Critical vulnerabilities — 30 days; High — 60 days; Medium — 90 days; Low — next scheduled maintenance cycle.</li>
+<li>Vulnerabilities that cannot be remediated within required timelines shall be tracked in the POA&amp;M with compensating controls documented.</li>
+</ul>
+<h3>3.3 Risk Register and Treatment</h3>
+<ul>
+<li>${co} shall maintain a risk register documenting all identified risks, their likelihood and impact ratings, assigned owners, treatment decisions (accept, mitigate, transfer, avoid), and current status.</li>
+<li>The risk register shall be updated following each risk assessment, vulnerability scan cycle, or identified incident, and reviewed quarterly by the ISSO and senior management.</li>
+</ul>
+<h3>3.4 Supplier and Third-Party Risk</h3>
+<ul>
+<li>${co} shall assess security risks introduced by third-party service providers and suppliers with access to CUI systems or CUI data as part of the annual risk assessment.</li>
+<li>Contracts with third parties handling CUI shall include appropriate security requirements and rights to audit.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>ISSO:</strong> Plan and coordinate risk assessments; conduct or oversee vulnerability scans; maintain the risk register and POA&amp;M; report risk assessment results to leadership.</li>
+<li><strong>IT Administrators:</strong> Execute vulnerability scanning; remediate identified vulnerabilities per required timelines; support risk assessment data collection.</li>
+<li><strong>Senior Management / Authorizing Official:</strong> Review annual Risk Assessment Reports; make risk treatment decisions; authorize residual risks; allocate resources for risk remediation.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Failure to conduct required risk assessments or remediate vulnerabilities within required timelines may constitute a failure of contractual security requirements under DFARS 252.204-7012 and must be tracked and reported accordingly.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and updated to reflect changes in ${co}'s risk environment, technology landscape, and applicable regulatory requirements.</p>`,
+
+'CA': `
+<h2>1. Purpose</h2>
+<p>This Security Assessment Policy establishes requirements for ${co} to periodically assess the effectiveness of security controls protecting systems that process, store, or transmit Controlled Unclassified Information (CUI), and to manage identified deficiencies to resolution. This policy supports compliance with NIST SP 800-171 Rev 2 §3.12 and SPRS score maintenance requirements.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} information systems within the CUI environment (CUI boundary) and to the organizational personnel responsible for managing and operating those systems. Security assessments shall evaluate all 110 security requirements from NIST SP 800-171 Rev 2.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Security Control Assessments (§3.12.1)</h3>
+<ul>
+<li>${co} shall conduct a comprehensive security assessment of all NIST SP 800-171 Rev 2 security requirements at least annually to verify that the security controls are implemented, operating as intended, and producing the desired outcome.</li>
+<li>Security assessments may be performed by internal staff (self-assessment) or by qualified third-party assessors. The assessment methodology and results shall be documented.</li>
+<li>Assessment results shall be reviewed by the Authorizing Official and ISSO, and the ${co} SPRS score shall be updated within 30 days of completing the assessment.</li>
+<li>${co} shall maintain documentation of its self-assessment methodology and evidence in the event of a government audit or CMMC assessment.</li>
+</ul>
+<h3>3.2 Plan of Action and Milestones (§3.12.2)</h3>
+<ul>
+<li>${co} shall maintain a Plan of Action and Milestones (POA&amp;M) documenting all security control deficiencies identified during assessments, incident investigations, or audits.</li>
+<li>Each POA&amp;M item shall include: description of the deficiency, the NIST SP 800-171 requirement reference, risk rating, compensating controls in place, planned remediation actions, assigned owner, estimated completion date, and current status.</li>
+<li>The POA&amp;M shall be reviewed and updated at least monthly; completed items shall be verified by the ISSO before closure.</li>
+<li>The POA&amp;M shall be provided to the contracting officer upon request, as required under DFARS 252.204-7012.</li>
+</ul>
+<h3>3.3 System Security Plan (§3.12.4)</h3>
+<ul>
+<li>${co} shall develop and maintain a System Security Plan (SSP) that describes the CUI environment, the boundary of systems within scope, and the implementation status of each of the 110 NIST SP 800-171 Rev 2 security requirements.</li>
+<li>The SSP shall be reviewed and updated at least annually and following any significant change to the CUI environment.</li>
+<li>The SSP shall reference all supporting policies, procedures, and plans (including this policy, the IRP, and the POA&amp;M).</li>
+</ul>
+<h3>3.4 Continuous Monitoring (§3.12.3)</h3>
+<ul>
+<li>${co} shall implement a continuous monitoring program to maintain awareness of the security posture of CUI systems between formal annual assessments.</li>
+<li>Continuous monitoring activities shall include: monthly review of audit logs, quarterly vulnerability scans, review of POA&amp;M status, and tracking of security-relevant changes.</li>
+<li>Significant changes to the CUI environment (new systems, major software changes, personnel changes) shall trigger a targeted security assessment review for affected controls.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>ISSO / System Owner:</strong> Plan and coordinate security assessments; maintain and update the SSP and POA&amp;M; update the SPRS score following assessments; conduct continuous monitoring activities.</li>
+<li><strong>IT Administrators:</strong> Provide evidence of control implementation; remediate POA&amp;M items within required timelines; support assessment activities.</li>
+<li><strong>Authorizing Official (${contact}):</strong> Review assessment results and POA&amp;M status quarterly; make authorization decisions; accept residual risk; ensure resources are allocated for remediation.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Failure to maintain an accurate SSP, current POA&amp;M, and up-to-date SPRS score may constitute a material misrepresentation to the federal government with potential liability under the False Claims Act.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and updated to reflect changes in assessment methodology, CMMC requirements, or the CUI environment.</p>`,
+
+'SC': `
+<h2>1. Purpose</h2>
+<p>This System and Communications Protection Policy establishes requirements to protect ${co}'s information systems and communications containing Controlled Unclassified Information (CUI) from unauthorized disclosure and ensure the integrity of CUI transmitted across networks. This policy supports compliance with NIST SP 800-171 Rev 2 §3.13.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} information systems, networks, and communications channels that process, store, or transmit CUI, including internal networks, cloud environments, remote access connections, and third-party connections.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Network Boundary Protection (§3.13.1)</h3>
+<ul>
+<li>${co} shall implement boundary protections (firewalls, DMZs, or equivalent) to monitor and control communications at the external boundary and key internal boundaries of the CUI network.</li>
+<li>Firewall rules shall follow a default-deny posture, permitting only explicitly authorized traffic. Firewall configurations shall be reviewed at least semi-annually.</li>
+<li>CUI systems shall be placed on network segments separate from guest networks, IoT devices, and general corporate infrastructure where technically feasible.</li>
+</ul>
+<h3>3.2 CUI Encryption in Transit (§3.13.8)</h3>
+<ul>
+<li>CUI transmitted across public networks (internet, public cloud) shall be encrypted using FIPS 140-2/3 validated cryptographic modules implementing TLS 1.2 or higher.</li>
+<li>CUI transmitted across internal networks shall be encrypted where technically feasible and where the risk warrants it, as determined by the ISSO.</li>
+<li>Unencrypted transmission of CUI via email, FTP, HTTP, or other unprotected protocols is prohibited. Secure alternatives (SFTP, HTTPS, encrypted email) shall be used.</li>
+</ul>
+<h3>3.3 Network Segmentation (§3.13.3)</h3>
+<ul>
+<li>${co} shall segment CUI systems from non-CUI systems using VLANs, subnets, or physical separation to limit the blast radius of a potential network-based attack.</li>
+<li>Lateral movement between network segments shall be controlled through firewall rules, and CUI segment access shall be logged.</li>
+<li>Wireless networks used to access CUI shall be segregated from general-purpose wireless networks and shall implement WPA3 or equivalent encryption.</li>
+</ul>
+<h3>3.4 Cryptographic Standards (§3.13.10)</h3>
+<ul>
+<li>Cryptographic mechanisms used to protect CUI shall use FIPS 140-2/3 validated modules where technically feasible. RSA keys shall be a minimum of 2048 bits; AES encryption shall use 128-bit or higher key lengths.</li>
+<li>Cryptographic algorithms known to be insecure (DES, 3DES, RC4, MD5) shall not be used for the protection of CUI. TLS 1.0 and 1.1 shall be disabled.</li>
+</ul>
+<h3>3.5 Denial-of-Service Protection (§3.13.6)</h3>
+<ul>
+<li>${co} shall implement technical and procedural controls to protect CUI systems from denial-of-service attacks, which may include rate limiting, ISP-level filtering, or cloud-based DDoS mitigation services.</li>
+</ul>
+<h3>3.6 Remote Access and VPN (§3.13.1, §3.13.5)</h3>
+<ul>
+<li>Remote access to CUI systems shall be conducted exclusively through ${co}'s approved VPN or secure remote access solution, encrypted per the requirements in §3.2 above.</li>
+<li>Split-tunneling shall be disabled for VPN connections used to access CUI systems, ensuring all traffic routes through ${co}'s security controls while connected.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>IT Administrators:</strong> Implement and maintain network boundary controls, segmentation, and encryption configurations; review firewall rules; manage VPN infrastructure.</li>
+<li><strong>ISSO:</strong> Oversee network security architecture; review and approve firewall rule changes; conduct or commission periodic network security reviews.</li>
+<li><strong>All Personnel:</strong> Use only approved, encrypted methods to transmit CUI; not connect CUI systems to unauthorized networks or public Wi-Fi without VPN; report suspected network anomalies to IT Security.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Transmitting CUI over unsecured channels or connecting CUI systems to unauthorized networks is a serious security violation subject to disciplinary action and incident reporting under DFARS 252.204-7012.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and the ISSO, and updated following changes in network architecture, encryption standards, or applicable regulatory requirements.</p>`,
+
+'SI': `
+<h2>1. Purpose</h2>
+<p>This System and Information Integrity Policy establishes requirements for ${co} to protect information systems containing Controlled Unclassified Information (CUI) from malicious code, ensure timely patching of vulnerabilities, monitor for security alerts, and maintain the integrity of CUI system components. This policy supports compliance with NIST SP 800-171 Rev 2 §3.14.</p>
+<h2>2. Scope</h2>
+<p>This policy applies to all ${co} information systems — servers, workstations, laptops, mobile devices, and network equipment — that are part of the CUI environment, as well as to the software and applications running on those systems.</p>
+<h2>3. Policy Requirements</h2>
+<h3>3.1 Malware Protection (§3.14.2)</h3>
+<ul>
+<li>Endpoint protection software (anti-malware, EDR) shall be installed, enabled, and maintained on all CUI-system endpoints including servers, workstations, and laptops.</li>
+<li>Anti-malware definitions shall be updated at least daily (automated updates preferred). Scheduled full-system scans shall be performed at least weekly.</li>
+<li>Anti-malware protection shall not be disabled by any user. Exceptions require ISSO approval and documentation of compensating controls.</li>
+<li>Detection of malware shall trigger an immediate alert to IT Security and initiation of incident response procedures in accordance with the Incident Response Policy.</li>
+</ul>
+<h3>3.2 Security Patching (§3.14.1)</h3>
+<ul>
+<li>${co} shall implement a patch management program to maintain CUI system components with current security patches in accordance with the following timelines: Critical patches (CVSS 9.0–10.0) — within 30 days of release; High patches (CVSS 7.0–8.9) — within 60 days; Medium/Low patches — within 90 days or next scheduled maintenance window.</li>
+<li>Patch status shall be tracked for all CUI system components. Unpatched systems beyond required timelines shall be documented in the POA&amp;M with compensating controls.</li>
+<li>Patch deployment shall be tested in a non-production environment where feasible prior to deployment to production CUI systems.</li>
+</ul>
+<h3>3.3 Security Alerts and Advisories (§3.14.3)</h3>
+<ul>
+<li>The ISSO shall subscribe to and monitor security alerts and advisories from CISA (Cybersecurity and Infrastructure Security Agency), software vendors, and industry sources (e.g., US-CERT, NVD) relevant to CUI system components.</li>
+<li>High-priority alerts affecting CUI systems shall be acted upon within the timeframes specified in §3.2 and in accordance with the Incident Response Policy if exploitation is detected or suspected.</li>
+</ul>
+<h3>3.4 File and System Integrity Monitoring (§3.14.1)</h3>
+<ul>
+<li>File integrity monitoring (FIM) shall be implemented on CUI servers and critical system components to detect unauthorized modifications to system files, configurations, and software.</li>
+<li>FIM alerts shall be reviewed by IT Security within 24 hours; unexplained changes shall be treated as a potential security incident and investigated accordingly.</li>
+</ul>
+<h3>3.5 Spam and Phishing Protection (§3.14.2)</h3>
+<ul>
+<li>Email spam filtering and anti-phishing controls shall be enabled on all organizational email systems used for CUI communications.</li>
+<li>Suspicious emails reported by personnel shall be analyzed by IT Security and used to update email filtering rules and security awareness training content.</li>
+</ul>
+<h3>3.6 Software Security Controls</h3>
+<ul>
+<li>Web browsers on CUI systems shall have security controls enabled (pop-up blockers, anti-tracking, automatic updates) and shall not be used to download unauthorized software.</li>
+<li>Application whitelisting (or equivalent controls) shall be used on CUI servers where technically feasible to prevent execution of unauthorized code.</li>
+</ul>
+<h2>4. Responsibilities</h2>
+<ul>
+<li><strong>IT Administrators:</strong> Deploy, configure, and maintain anti-malware and endpoint protection solutions; manage patch deployment; monitor FIM alerts; subscribe to and act on security advisories.</li>
+<li><strong>ISSO:</strong> Review patch management and malware protection status monthly; oversee integrity monitoring; ensure security alerts are actioned within required timeframes.</li>
+<li><strong>All Personnel:</strong> Not disable anti-malware or install unauthorized software; report suspicious emails and security anomalies to IT Security immediately; not circumvent patch or update processes.</li>
+</ul>
+<h2>5. Enforcement</h2>
+<p>Disabling required security controls, failing to report malware detections, or introducing malicious code into ${co} systems are serious violations subject to disciplinary action, termination, and potential criminal referral.</p>
+<h2>6. Policy Review</h2>
+<p>This policy shall be reviewed annually by ${contact} and the ISSO, and updated following significant changes in the threat landscape, system architecture, or applicable regulatory requirements.</p>`
+  };
+
+  return policies[id] || `
+<h2>1. Purpose</h2>
+<p>This policy establishes security requirements for the ${id} domain at ${co} in support of NIST SP 800-171 Rev 2 compliance and DFARS 252.204-7012 obligations.</p>
+<h2>2. Policy Requirements</h2>
+<p>Specific policy requirements for this control family shall be documented and implemented in accordance with NIST SP 800-171 Rev 2 and ${co}'s specific operational environment. Consult your ISSO to complete this section.</p>
+<h2>3. Responsibilities</h2>
+<p>${contact} and the designated ISSO are responsible for implementing and maintaining this policy.</p>
+<h2>4. Policy Review</h2>
+<p>This policy shall be reviewed annually and updated as needed.</p>`;
+}
 
 </script>
 </body>
