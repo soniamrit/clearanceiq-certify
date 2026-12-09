@@ -1076,8 +1076,8 @@ footer p{font-size:11px;color:#283848;}
 
     <div class="btn-row">
       <button class="btn-back" onclick="goToDomain(DOMAINS.length-1)">← Edit Controls</button>
-      <button onclick="downloadCSV()" style="padding:12px 16px;background:rgba(5,150,105,.1);color:#059669;border:2px solid rgba(5,150,105,.3);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">⬇ CSV</button>
-      <button onclick="downloadExcel()" style="padding:12px 16px;background:rgba(5,150,105,.1);color:#059669;border:2px solid rgba(5,150,105,.3);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">⬇ Excel</button>
+      <button onclick="downloadCSV()" data-ciq-submit title="Included with a paid package or beta code" style="padding:12px 16px;background:rgba(5,150,105,.1);color:#059669;border:2px solid rgba(5,150,105,.3);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">⬇ CSV</button>
+      <button onclick="downloadExcel()" data-ciq-submit title="Included with a paid package or beta code" style="padding:12px 16px;background:rgba(5,150,105,.1);color:#059669;border:2px solid rgba(5,150,105,.3);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">⬇ Excel</button>
       <button onclick="showAuditPrep()" style="padding:12px 18px;background:linear-gradient(135deg,#4F46E5,#6D28D9);color:white;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">🎯 C3PAO Audit Prep</button>
       <button class="btn-primary" onclick="showScreen('screen-payment')" style="margin-right:10px;" data-ciq-submit>Get My Documents & Submit →</button>
       <button class="btn-back" onclick="generateSubmissionPackage()" style="background:linear-gradient(135deg,#059669,#047857);color:white;border:none;padding:14px 24px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">📊 Preview My Score (Free)</button>
@@ -4225,7 +4225,27 @@ function buildExportData() {
   return rows;
 }
 
+// Exports are a paid feature: all three attestations AND a confirmed unlock (payment or beta code)
+function exportAllowed() {
+  const n = ['ciq-chk-1','ciq-chk-2','ciq-chk-3'].filter(id => {
+    const el = document.getElementById(id); return el && el.checked;
+  }).length;
+  if (n < 3) {
+    ciqNotify('Confirm all three attestation statements before downloading (' + n + ' of 3 confirmed). The checkboxes are in the attestation box on this page.', 'error');
+    const blk = document.getElementById('ciq-attestation-block');
+    if (blk) blk.scrollIntoView({behavior:'smooth', block:'center'});
+    return false;
+  }
+  if (!PaymentGuard.check()) {
+    ciqNotify('CSV and Excel downloads unlock with a paid package or a valid beta code. Taking you to the package selection.', 'warn', 6000);
+    showScreen('screen-payment');
+    return false;
+  }
+  return true;
+}
+
 function downloadCSV() {
+  if (!exportAllowed()) return;
   const rows = buildExportData();
   const csv = rows.map(row =>
     row.map(cell => {
@@ -4246,6 +4266,7 @@ function downloadCSV() {
 }
 
 function downloadExcel() {
+  if (!exportAllowed()) return;
   if(typeof XLSX === 'undefined') {
     ciqNotify('Excel export is loading — please try again in a moment.');
     return;
