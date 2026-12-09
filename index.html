@@ -1425,20 +1425,18 @@ function redeemBetaCode(tier, tierLabel) {
 }
 
 // ── STRIPE PAYMENT LINKS ─────────────────────────────
-// Updated 2024-12 to match marketing site pricing at clearanceiq.io
+// Updated 2026-12 — new pricing: CERTIFY $999, SUSTAIN $4,999/yr, Policy Generator All 14 $3,999, Single $599
 const STRIPE = {
-  // TODO: Replace these with new Stripe product links at updated prices before launch
-  document: 'https://buy.stripe.com/dRm8wJgfm5pP9YX1nq5ZC05',  // legacy $499 → update to CERTIFY $999
-  defend:   'https://buy.stripe.com/9B68wJd3a6tT0oneac5ZC06',   // legacy $299/yr → update to Policy Generator $3,999
-  bundle:   'https://buy.stripe.com/9B6eV74wE3hH2wvaY05ZC07',   // legacy $699 → update to CERTIFY $999
-  sustain:  'https://buy.stripe.com/6oUbIV3sA5pP7QPgik5ZC08',   // legacy $2,400/yr → update to SUSTAIN $4,999/yr
+  document: 'https://buy.stripe.com/8x2eV7gfm7xX8UT9TW5ZC0a',  // CERTIFY $999 one-time
+  defend:   'https://buy.stripe.com/6oU4gtbZ6bOdc75eac5ZC0c',   // Policy Generator All 14 $3,999
+  bundle:   'https://buy.stripe.com/8x2eV7gfm7xX8UT9TW5ZC0a',   // CERTIFY $999 one-time
+  sustain:  'https://buy.stripe.com/28EdR30go2dD0on4zC5ZC0b',   // SUSTAIN $4,999/yr recurring
   redteam:  'https://buy.stripe.com/28EbIV5AIcSh6ML9TW5ZC09',   // $499/run — AI RED TEAM (unchanged)
 };
 // ── POLICY GENERATOR STRIPE LINKS ────────────────────────────────────────
-// TODO: Create these products in your Stripe dashboard, then replace the placeholder URLs
 const PG_STRIPE = {
-  all_14: 'REPLACE_WITH_STRIPE_URL_ALL_14_POLICIES',   // $3,999 — all 14 policy templates
-  single:  'REPLACE_WITH_STRIPE_URL_SINGLE_POLICY',    // $599 — single policy template
+  all_14: 'https://buy.stripe.com/6oU4gtbZ6bOdc75eac5ZC0c',   // $3,999 — all 14 policy templates
+  single:  'https://buy.stripe.com/fZuaER7IQbOd4ED2ru5ZC0d',  // $599 — single policy template
 };
 // ── ANTHROPIC BACKEND ────────────────────────────────
 // Set ANTHROPIC_API_KEY in Netlify → Site settings → Environment variables
