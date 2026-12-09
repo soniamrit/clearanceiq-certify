@@ -1479,6 +1479,24 @@ const DOMAINS = [
     {id:'3.1.6', req:'Use non-privileged accounts or roles when accessing non-security functions.'},
     {id:'3.1.7', req:'Prevent non-privileged users from executing privileged functions and capture the execution of such functions in audit logs.'},
     {id:'3.1.8', req:'Limit unsuccessful logon attempts.'},
+    {id:'3.1.9', req:'Provide privacy and security notices consistent with CUI rules.',
+      envHints:{
+        cloud:'Privacy and security notices must appear at system login banners and on web interfaces that handle CUI. Confirm your cloud console, VPN portal, and any CUI-touching web applications display approved banner text.',
+        msp:'If your MSP manages login portals, confirm they display your organization-approved privacy and security notice at login — not generic MSP branding.'
+      }
+    },
+    {id:'3.1.10', req:'Use session lock with pattern-hiding displays after a period of inactivity.',
+      envHints:{
+        cloud:'For cloud-hosted virtual desktops (AWS WorkSpaces, Azure Virtual Desktop), confirm session lock timeout policies are enforced by Group Policy or MDM. Cloud console sessions may require separate timeout configuration.',
+        msp:'Confirm MSP-managed endpoints enforce screen lock after a defined inactivity period. RMM tools that keep sessions active indefinitely are a finding.'
+      }
+    },
+    {id:'3.1.11', req:'Terminate (automatically) a user session after a defined condition.',
+      envHints:{
+        cloud:'Cloud session termination: configure session duration limits in AWS IAM roles/STS tokens, Azure AD Conditional Access, or GCP IAM. API sessions and console sessions both require defined maximum durations.',
+        hybrid:'For hybrid environments, session termination policies must be enforced consistently across both on-premise and cloud sessions — a session that persists indefinitely in one environment while the other times out is a gap.'
+      }
+    },
     {id:'3.1.12', req:'Monitor and control remote access sessions.',
       envHints:{
         cloud:'For cloud-hosted environments, remote access monitoring includes CloudTrail (AWS), Azure Monitor / Activity Log, or GCP Cloud Audit Logs. Confirm these are enabled for all CUI-touching services.',
@@ -1490,6 +1508,46 @@ const DOMAINS = [
       envHints:{
         cloud:'In cloud environments, all administrative access should route through a bastion host, AWS Systems Manager Session Manager, or Azure Bastion — not direct internet-facing RDP/SSH.',
         hybrid:'For hybrid environments, confirm that remote access to both on-premise and cloud components routes through a single managed access point (e.g., VPN gateway or zero-trust proxy).'
+      }
+    },
+    {id:'3.1.15', req:'Monitor and control use of portable storage devices on systems that contain CUI.',
+      envHints:{
+        cloud:'For cloud-hosted systems, portable storage risk manifests as: unauthorized cloud storage sync clients (Dropbox, Google Drive personal), USB storage on hybrid-joined endpoints accessing cloud CUI. Confirm DLP or endpoint controls block unauthorized removable media.',
+        msp:'Confirm your MSP\'s endpoint management platform enforces removable media policies on all managed devices that access CUI. Document the technical control — policy alone is insufficient.'
+      }
+    },
+    {id:'3.1.16', req:'Prohibit the use of portable storage devices when such devices have no identifiable owner.',
+      envHints:{
+        cloud:'Device identity in cloud environments extends to mobile devices and USB storage. Implement MDM or endpoint controls that require device registration before allowing access to CUI-touching cloud resources.'
+      }
+    },
+    {id:'3.1.17', req:'Protect wireless access to organizational systems using authentication and encryption.',
+      envHints:{
+        cloud:'For cloud access over wireless, enforce WPA3-Enterprise or equivalent on corporate wireless networks used to access CUI cloud systems. Document that personal hotspots or public Wi-Fi require VPN before accessing cloud CUI.',
+        hybrid:'Wireless protection for hybrid environments must address both the on-premise wireless infrastructure and remote workers accessing cloud CUI over home/public wireless networks.'
+      }
+    },
+    {id:'3.1.18', req:'Control connection of mobile devices.',
+      envHints:{
+        cloud:'Cloud CUI access from mobile devices must be controlled via MDM (Intune, Jamf, or equivalent). Document which mobile devices are authorized, what MDM policies are enforced, and how personally-owned devices (BYOD) are handled.',
+        msp:'If MSP staff access your environment from mobile devices, confirm those devices are either MDM-enrolled or excluded from CUI access entirely.'
+      }
+    },
+    {id:'3.1.19', req:'Encrypt CUI on mobile devices and mobile computing platforms.',
+      envHints:{
+        cloud:'Encryption of CUI on mobile platforms accessing cloud CUI: enforce device encryption via MDM conditional access policies. Configure cloud access policies to block access from non-compliant (non-encrypted) devices.',
+        hybrid:'For hybrid environments with remote workers, enforce full-disk encryption on all endpoints (mobile and laptop) used to access CUI in both cloud and on-premise environments.'
+      }
+    },
+    {id:'3.1.20', req:'Verify and control/limit connections to external systems.',
+      envHints:{
+        cloud:'External system connections from cloud environments include: third-party SaaS integrations, API connections to partner systems, and cloud-to-cloud data transfers. Document each connection and ensure they are authorized and controlled.',
+        msp:'MSP remote management connections from outside your environment are "external system connections." Each RMM agent, VPN endpoint, or management tunnel must be explicitly authorized and documented.'
+      }
+    },
+    {id:'3.1.21', req:'Limit use of portable storage devices on external systems.',
+      envHints:{
+        cloud:'For cloud-managed endpoints, enforce policies that prevent the use of personal USB storage devices on company-managed machines that access external systems containing CUI. Document exceptions with risk justification.'
       }
     },
     {id:'3.1.22', req:'Control CUI posted or processed on publicly accessible systems.'},
@@ -1516,8 +1574,38 @@ const DOMAINS = [
         cloud:'In cloud environments, shared root credentials and shared service accounts make individual traceability impossible. Confirm all users have individual IAM identities and that no shared accounts exist for CUI-touching resources.'
       }
     },
+    {id:'3.3.3', req:'Review and update logged events.',
+      envHints:{
+        cloud:'Cloud audit log review: establish a periodic review process for CloudTrail, Azure Activity Log, or GCP Cloud Audit Logs. Automated tools (AWS Security Hub, Microsoft Sentinel) can help with log review at scale.',
+        msp:'If your MSP provides log management, confirm you receive periodic log review reports and that the review cadence is documented in your security policy.'
+      }
+    },
+    {id:'3.3.4', req:'Alert in the event of audit logging process failure.',
+      envHints:{
+        cloud:'Cloud logging failure alerts: configure CloudWatch Alarms (AWS), Azure Monitor Alerts, or GCP alerting to notify when audit log delivery fails or is interrupted. Log failures must trigger an immediate response.',
+        msp:'Confirm your MSP\'s log management platform generates alerts for log collection failures. If your MSP monitors your logs, ensure failure notifications are routed to you as well.'
+      }
+    },
     {id:'3.3.5', req:'Correlate audit record review, analysis, and reporting processes for investigation and response to indications of unlawful or unauthorized activity.'},
     {id:'3.3.6', req:'Provide audit record reduction and report generation to support on-demand analysis and reporting.'},
+    {id:'3.3.7', req:'Provide a system capability that compares and synchronizes internal system clocks with an authoritative source to generate time stamps for audit records.',
+      envHints:{
+        cloud:'Cloud providers automatically sync system clocks via NTP to authoritative sources (AWS: time.aws.com, Azure: time.windows.com). Document this in your SSP as a provider-managed control. For cloud-hosted VMs, confirm the NTP configuration is not overridden.',
+        msp:'If your MSP manages on-premise systems, confirm NTP is configured to sync with an authoritative time source and that clock skew is monitored. Time synchronization failures cause audit log correlation failures.'
+      }
+    },
+    {id:'3.3.8', req:'Protect audit information and audit tools from unauthorized access, modification, and deletion.',
+      envHints:{
+        cloud:'Cloud audit log protection: store logs in a separate, write-protected account or storage location (AWS: S3 with Object Lock, Azure: Immutable Blob Storage). Ensure the account that generates logs cannot delete them — log integrity requires separation.',
+        msp:'Confirm your MSP\'s log retention platform prevents both unauthorized deletion of logs and unauthorized modification. If your MSP can delete your logs, that is a compliance gap.'
+      }
+    },
+    {id:'3.3.9', req:'Limit management of audit logging to a subset of privileged users.',
+      envHints:{
+        cloud:'Cloud audit logging management must be restricted to a defined role (e.g., Security Administrator). Confirm that standard administrators cannot disable CloudTrail, Azure Activity Log, or GCP Cloud Audit Logs.',
+        msp:'Only authorized security personnel (not general IT staff or MSP technicians) should have permission to configure or disable audit logging systems. Document who holds audit log management authority.'
+      }
+    },
   ]},
   { id:'3.4', name:'Configuration Management', abbr:'CM', controls:[
     {id:'3.4.1', req:'Establish and maintain baseline configurations and inventories of organizational systems.',
@@ -1535,6 +1623,30 @@ const DOMAINS = [
     {id:'3.4.3', req:'Track, review, approve, and log changes to organizational systems.'},
     {id:'3.4.4', req:'Analyze the security impact of changes prior to implementation.'},
     {id:'3.4.5', req:'Define, document, approve, and enforce physical and logical access restrictions associated with changes.'},
+    {id:'3.4.6', req:'Employ the principle of least functionality by configuring organizational systems to provide only essential capabilities.',
+      envHints:{
+        cloud:'Cloud least functionality: disable unused AWS services, Azure features, or GCP APIs at the organization or project level. Use Service Control Policies (AWS) or Azure Policy to prevent use of non-approved cloud services in CUI environments.',
+        msp:'Request documentation from your MSP of which services, ports, and capabilities are enabled on managed systems. Services running "by default" that are not required for your business function must be disabled.'
+      }
+    },
+    {id:'3.4.7', req:'Restrict, disable, or prevent the use of nonessential programs, functions, ports, protocols, and services.',
+      envHints:{
+        cloud:'Cloud port and protocol control: Security Groups and Network ACLs should follow a deny-all, permit-by-exception model. Document every open port on CUI-touching cloud resources and justify each. Default cloud configurations are often overly permissive.',
+        hybrid:'For hybrid environments, audit both on-premise firewall rules and cloud security group rules. A port closed on-premise but open in the cloud is a gap — both perimeters must be reviewed together.'
+      }
+    },
+    {id:'3.4.8', req:'Apply deny-by-exception (blacklisting) policy to prevent the use of unauthorized software or deny-all, permit-by-exception (whitelisting) policy to allow the execution of authorized software.',
+      envHints:{
+        cloud:'For cloud-hosted workloads, application whitelisting can be enforced via AWS Systems Manager Application Management, Microsoft Defender Application Control, or third-party tools. Document your chosen approach and the approved software list.',
+        msp:'If your MSP manages endpoint security, confirm they enforce an application control policy on CUI-handling devices. Generic "antivirus only" approaches may not satisfy this requirement — application whitelisting is the preferred approach.'
+      }
+    },
+    {id:'3.4.9', req:'Control and monitor user-installed software.',
+      envHints:{
+        cloud:'Cloud endpoints with user-installed software: MDM policies should prevent unauthorized software installation on CUI-handling devices. Cloud app stores can be restricted to curated, approved applications.',
+        msp:'Confirm your MSP monitors for and prevents unauthorized software installation on managed endpoints. User-installed software is a primary malware delivery vector — your SSP must document how this is controlled.'
+      }
+    },
   ]},
   { id:'3.5', name:'Identification & Authentication', abbr:'IA', controls:[
     {id:'3.5.1', req:'Identify system users, processes acting on behalf of users, and devices.'},
@@ -1546,8 +1658,38 @@ const DOMAINS = [
       }
     },
     {id:'3.5.4', req:'Employ replay-resistant authentication mechanisms for network access to privileged and non-privileged accounts.'},
+    {id:'3.5.5', req:'Employ identifier management practices by: (1) uniquely identifying each user, process, and device; (2) preventing reuse of identifiers over a defined period; and (3) disabling identifiers after a defined inactivity period.',
+      envHints:{
+        cloud:'Cloud identifier management: each IAM user, service account, and role must have a unique, non-shared identifier. Audit for shared service accounts and enforce rotation or disabling of inactive accounts. IAM Access Analyzer (AWS) or Entra ID access reviews (Azure) can automate this.',
+        msp:'Confirm your MSP uses unique individual identifiers for each technician accessing your environment — no shared technician accounts. Request a list of all active identifiers with their associated individuals.'
+      }
+    },
+    {id:'3.5.6', req:'Employ authenticator management practices by: (1) protecting authenticators commensurate with the category of information to which they permit access; (2) using strong authenticators; and (3) changing default authenticators upon system installation.',
+      envHints:{
+        cloud:'Cloud authenticator management: immediately change default credentials on newly provisioned cloud services. Rotate API keys and service account credentials on a defined schedule. Use secrets management services (AWS Secrets Manager, Azure Key Vault) rather than hardcoded credentials.',
+        msp:'Default passwords and credentials on MSP-managed systems must be changed before deployment. If your MSP uses shared default credentials across clients, that is a critical finding. Request documentation of their credential management procedures.'
+      }
+    },
     {id:'3.5.7', req:'Enforce a minimum password complexity and change when new passwords are created.'},
     {id:'3.5.8', req:'Prohibit password reuse for a specified number of generations.'},
+    {id:'3.5.9', req:'Allow temporary password use for system logons with an immediate change to a permanent password.',
+      envHints:{
+        cloud:'Cloud identity platforms (AWS IAM, Azure AD, Okta) support temporary password policies with forced reset on first login. Confirm this is enforced for all new accounts and password resets — a temporary password that is never changed creates a standing credential risk.',
+        msp:'Confirm your MSP\'s account provisioning process forces immediate password change on first login. Temporary credentials that persist beyond first use are a finding.'
+      }
+    },
+    {id:'3.5.10', req:'Store and transmit only cryptographically protected passwords.',
+      envHints:{
+        cloud:'Cloud identity providers (AWS IAM, Azure AD, Okta) handle password hashing natively. For custom applications hosted in the cloud that handle authentication, verify passwords are stored using bcrypt, scrypt, Argon2, or PBKDF2 — never MD5, SHA1, or plaintext.',
+        msp:'If your MSP manages on-premise systems with local password databases, confirm passwords are stored using NIST-approved cryptographic hashing algorithms. Legacy systems storing password hashes in deprecated formats must be documented and remediated.'
+      }
+    },
+    {id:'3.5.11', req:'Obscure feedback of authentication information.',
+      envHints:{
+        cloud:'For cloud-hosted web applications or portals, confirm that password fields mask input and that authentication error messages do not reveal whether a username or password was incorrect — generic "invalid credentials" messages prevent user enumeration.',
+        msp:'If your MSP provides helpdesk or authentication portals, confirm that authentication feedback is appropriately obscured and that support scripts do not reveal specific authentication failure reasons to callers.'
+      }
+    },
   ]},
   { id:'3.6', name:'Incident Response', abbr:'IR', controls:[
     {id:'3.6.1', req:'Establish an operational incident-handling capability that includes adequate preparation, detection, analysis, containment, recovery, and user response activities.',
@@ -1572,10 +1714,28 @@ const DOMAINS = [
         msp:'MSP maintenance tools (RMM agents like ConnectWise, Datto, Kaseya) installed on CUI systems must be inventoried and controlled. These agents have elevated access and are a common supply chain attack vector — confirm they are on your approved software list.'
       }
     },
+    {id:'3.7.3', req:'Ensure equipment removed for outside maintenance is sanitized of any CUI.',
+      envHints:{
+        cloud:'For cloud environments, "equipment removed for maintenance" includes hardware returned to cloud providers (failed drives, servers). Document that cloud providers sanitize hardware before reuse/disposal — AWS, Azure, and GCP publish data destruction policies; reference these in your SSP.',
+        msp:'Equipment sent off-site for MSP maintenance must be sanitized of CUI before leaving your facility. Document your sanitization procedures and obtain a certificate of sanitization from your MSP when equipment is returned.'
+      }
+    },
+    {id:'3.7.4', req:'Check media containing diagnostic and test programs for malicious code before the media are used in organizational systems.',
+      envHints:{
+        cloud:'For cloud environments, diagnostic tools and scripts provided by vendors must be scanned for malicious code before execution. Container images used for maintenance or diagnostics should be scanned with an image vulnerability scanner.',
+        msp:'Any maintenance tools or diagnostic media brought by MSP technicians must be scanned for malicious code before use in your environment. Document this requirement in your MSP service agreement.'
+      }
+    },
     {id:'3.7.5', req:'Require MFA to establish nonlocal maintenance sessions and terminate such connections when maintenance is complete.',
       envHints:{
         cloud:'Cloud maintenance sessions (SSH, RDP, AWS Systems Manager) must require MFA. Confirm session termination is enforced — idle cloud sessions should auto-disconnect per a defined timeout.',
         msp:'Every MSP remote session into your environment must use MFA. Session-based access (time-limited, purpose-specific) is preferred over persistent admin access.'
+      }
+    },
+    {id:'3.7.6', req:'Supervise the maintenance activities of maintenance personnel without required access authorization.',
+      envHints:{
+        cloud:'For cloud-managed environments, maintenance by personnel without standing CUI access must be supervised. Cloud providers with physical access to hardware under maintenance do not require your supervision under shared responsibility — document this boundary clearly.',
+        msp:'MSP technicians performing maintenance without CUI system authorization must be supervised by an authorized employee. Document your supervision procedures and obtain acknowledgment from your MSP regarding their technicians\' authorization levels.'
       }
     },
   ]},
@@ -1591,7 +1751,37 @@ const DOMAINS = [
         cloud:'For cloud environments, "sanitization" means ensuring CUI volumes are encrypted and deleted (not just detached) when decommissioned. Confirm your cloud provider\'s data deletion guarantees and document them in your SSP.'
       }
     },
+    {id:'3.8.4', req:'Mark media with necessary CUI markings and distribution limitations.',
+      envHints:{
+        cloud:'Cloud "media" includes exported data files, database snapshots, and reports containing CUI. Establish a process to apply CUI markings to any file exported from cloud systems containing CUI — including email attachments, downloaded reports, and backup archives.',
+        hybrid:'For hybrid environments, CUI marking requirements apply to data moved between on-premise and cloud environments. Automated DLP labeling (Microsoft Purview, AWS Macie) can help identify and mark CUI consistently.'
+      }
+    },
     {id:'3.8.5', req:'Control access to media containing CUI and maintain accountability for media during transport outside of controlled areas.'},
+    {id:'3.8.6', req:'Implement cryptographic mechanisms to protect the confidentiality of CUI during transport unless otherwise protected by alternative physical safeguards.',
+      envHints:{
+        cloud:'CUI in transit must be encrypted. For cloud environments: enforce TLS 1.2+ for all data in transit between cloud services and to end users. For S3-to-S3 transfers, use SSE. For cross-region replication, confirm encryption is applied.',
+        hybrid:'For data moving between on-premise and cloud environments, ensure encryption is applied at the transport layer (TLS/HTTPS). VPN alone may not be sufficient if the tunnel endpoints are not properly authenticated.'
+      }
+    },
+    {id:'3.8.7', req:'Control the use of removable media on system components.',
+      envHints:{
+        cloud:'For cloud-managed endpoints, enforce removable media controls through MDM or endpoint protection platforms. Block unauthorized USB storage, enforce read-only access to removable media, or restrict removable media entirely on CUI-handling systems.',
+        msp:'Confirm your MSP enforces removable media restrictions on all managed endpoints that handle CUI. Generic antivirus is insufficient — a technical control blocking unauthorized USB storage is required.'
+      }
+    },
+    {id:'3.8.8', req:'Prohibit the use of portable storage devices when such devices have no identifiable owner.',
+      envHints:{
+        cloud:'Cloud endpoint policies should require that all USB storage devices be registered and identifiable before use. Unregistered devices should be blocked by endpoint controls. Consider using device-specific allow-listing in your MDM or endpoint protection platform.',
+        msp:'MSP technicians should not use personal unregistered USB storage devices on your systems. Require all maintenance tools to arrive via authenticated and registered media.'
+      }
+    },
+    {id:'3.8.9', req:'Protect the confidentiality of backup CUI at storage locations.',
+      envHints:{
+        cloud:'Cloud backup CUI protection: confirm backups (AWS Backup, Azure Backup, snapshot copies) are encrypted at rest and that backup storage is in a separate, access-controlled account or resource group. Access to backup storage must be limited to authorized backup administrators.',
+        msp:'If your MSP manages backups, obtain written confirmation that backup storage containing CUI is encrypted and access-controlled. Request a copy of their backup access control policy.'
+      }
+    },
   ]},
   { id:'3.9', name:'Personnel Security', abbr:'PS', controls:[
     {id:'3.9.1', req:'Screen individuals prior to authorizing access to organizational systems containing CUI.',
@@ -1616,6 +1806,12 @@ const DOMAINS = [
     {id:'3.10.2', req:'Protect and monitor the physical facility and support infrastructure for organizational systems.'},
     {id:'3.10.3', req:'Escort visitors and monitor visitor activity.'},
     {id:'3.10.4', req:'Maintain audit logs of physical access.'},
+    {id:'3.10.5', req:'Control and manage physical access devices.',
+      envHints:{
+        cloud:'For cloud-hosted systems, physical access device management (key cards, PINs, biometrics) is the cloud provider\'s responsibility under shared responsibility. Document this in your SSP and reference provider SOC 2 or FedRAMP documentation as evidence.',
+        hybrid:'For hybrid environments with on-premise components, maintain an inventory of all physical access devices (key cards, fobs, PINs). Document issuance, return, and revocation procedures.'
+      }
+    },
     {id:'3.10.6', req:'Enforce safeguarding measures for CUI at alternate work sites.',
       envHints:{
         hybrid:'For hybrid environments with remote workers accessing cloud-hosted CUI, document home office requirements: encrypted hard drives, screen privacy filters, locked storage for printed CUI, and VPN use for all CUI access.'
@@ -1651,10 +1847,34 @@ const DOMAINS = [
       }
     },
     {id:'3.13.2', req:'Employ architectural designs, software development techniques, and systems engineering principles promoting security.'},
+    {id:'3.13.3', req:'Separate user functionality from system management functionality.',
+      envHints:{
+        cloud:'Cloud management plane separation: administration of cloud infrastructure (IAM, networking, service configuration) must be separated from user data plane access. Admin consoles should require separate credentials and MFA from standard user access.',
+        hybrid:'For hybrid environments, management interfaces (vCenter, IPMI, iDRAC, AWS Systems Manager) must be on a separate management network or VLAN, inaccessible from general user networks that handle CUI.'
+      }
+    },
+    {id:'3.13.4', req:'Prevent unauthorized and unintended information transfer via shared system resources.',
+      envHints:{
+        cloud:'Cloud shared resource concerns: multi-tenant cloud services share underlying hardware. Document your reliance on provider isolation controls (hypervisor, storage isolation). For high-sensitivity CUI, consider dedicated hosts (AWS Dedicated Hosts, Azure Dedicated Host).',
+        hybrid:'For hybrid environments, ensure shared file servers, databases, and application servers enforce access controls that prevent cross-user data exposure. Shared network drives with broad permissions are a common finding.'
+      }
+    },
     {id:'3.13.5', req:'Implement subnetworks for publicly accessible system components that are physically or logically separated from internal networks.',
       envHints:{
         cloud:'In cloud environments, CUI workloads must be in separate VPCs, accounts, or subscriptions from internet-facing systems. A single-VPC flat architecture with CUI alongside public-facing resources is an automatic finding.',
         hybrid:'For hybrid environments, confirm the cloud environment\'s segmentation mirrors or exceeds your on-premise segmentation. The weakest link in a hybrid architecture is the connection between environments.'
+      }
+    },
+    {id:'3.13.6', req:'Deny network communications traffic by default and allow communications traffic by exception (i.e., deny all, permit by exception).',
+      envHints:{
+        cloud:'Cloud default-deny: Security Groups and Network ACLs must follow deny-all, permit-by-exception. The default AWS Security Group (allow all outbound) must be replaced with explicit allow rules. Audit all security groups for overly permissive outbound rules.',
+        hybrid:'For hybrid environments, ensure both on-premise firewall rules and cloud security group rules follow deny-by-default. A firewall that is deny-by-default on-premise but permit-all in the cloud is a gap that must be closed.'
+      }
+    },
+    {id:'3.13.7', req:'Prevent remote devices from simultaneously connecting to the system and to resources in other networks (i.e., split tunneling).',
+      envHints:{
+        cloud:'VPN split tunneling allows users to access corporate cloud CUI while simultaneously browsing the internet — creating a path for data exfiltration. Enforce full-tunnel VPN for all remote access to cloud CUI environments. Document and justify any split-tunnel exceptions.',
+        msp:'Confirm MSP remote access does not use split tunneling. MSP technicians accessing your environment while also connected to other client networks via split tunnel creates unacceptable cross-contamination risk.'
       }
     },
     {id:'3.13.8', req:'Implement cryptographic mechanisms to prevent unauthorized disclosure of CUI during transmission.',
@@ -1664,6 +1884,36 @@ const DOMAINS = [
       }
     },
     {id:'3.13.9', req:'Terminate network connections associated with communications sessions after a defined period of inactivity.'},
+    {id:'3.13.10', req:'Establish and manage cryptographic keys for required cryptography employed in organizational systems.',
+      envHints:{
+        cloud:'Cloud key management: use provider key management services (AWS KMS, Azure Key Vault, GCP Cloud KMS) with customer-managed keys (CMK) for CUI encryption. Document key rotation schedules, key custodians, and key destruction procedures.',
+        msp:'If your MSP manages encryption keys for CUI systems, obtain written documentation of their key management procedures. You must maintain control or oversight of keys protecting CUI — MSP-controlled keys without your visibility is a finding.'
+      }
+    },
+    {id:'3.13.11', req:'Employ FIPS-validated cryptography when used to protect the confidentiality of CUI.',
+      envHints:{
+        cloud:'FIPS 140-2 validated cryptography in cloud: AWS GovCloud and Azure Government support FIPS-compliant endpoints. For commercial cloud, enable FIPS mode on EC2 instances (Amazon Linux FIPS mode, Windows FIPS mode) and confirm cloud services use FIPS-validated modules.',
+        hybrid:'For hybrid environments, confirm that FIPS-validated cryptography is employed on both on-premise systems and cloud workloads. Gaps in FIPS compliance at on-premise endpoints are still a finding even if the cloud component is FIPS-compliant.'
+      }
+    },
+    {id:'3.13.12', req:'Prohibit remote activation of collaborative computing devices and provide indication of use to the users present at those devices.',
+      envHints:{
+        cloud:'For cloud-hosted virtual meeting or collaboration platforms (Zoom, Teams, WebEx), document policies prohibiting unauthorized recording activation. For physical collaboration rooms with cloud-connected conferencing equipment, ensure visual/audio indicators are functional.',
+        msp:'If your MSP manages conferencing or collaboration systems in CUI areas, confirm those systems cannot be remotely activated without user awareness. Remote-activation capabilities in MSP RMM tools applied to conferencing endpoints must be disabled or documented.'
+      }
+    },
+    {id:'3.13.13', req:'Control and monitor the use of mobile code.',
+      envHints:{
+        cloud:'Mobile code in cloud environments includes: browser-executed JavaScript on cloud management consoles, Lambda functions, and scripts executed within cloud workloads. Implement Content Security Policy (CSP) headers on cloud-hosted web applications and restrict execution of unsigned scripts.',
+        hybrid:'For hybrid environments, mobile code controls must address both on-premise endpoints and cloud-accessed web applications. Browser-based cloud management interfaces that execute JavaScript should be accessed only from managed, controlled endpoints.'
+      }
+    },
+    {id:'3.13.14', req:'Control and monitor the use of Voice over Internet Protocol (VoIP) technologies.',
+      envHints:{
+        cloud:'Cloud-based VoIP (Teams, Zoom Phone, RingCentral, Webex Calling) used to discuss CUI must be assessed for security controls. Confirm call encryption, access controls, and that CUI discussed verbally is not recorded without authorization.',
+        msp:'If your MSP provides VoIP services that may carry CUI discussions, obtain documentation of their encryption standards and recording policies. Recorded calls containing CUI require the same protection as other CUI.'
+      }
+    },
     {id:'3.13.15', req:'Protect the authenticity of communications sessions.'},
     {id:'3.13.16', req:'Protect CUI at rest.',
       envHints:{
@@ -1687,6 +1937,12 @@ const DOMAINS = [
     },
     {id:'3.14.3', req:'Monitor system security alerts and advisories and take action in response.'},
     {id:'3.14.4', req:'Update malicious code protection mechanisms when new releases are available.'},
+    {id:'3.14.5', req:'Perform periodic scans of organizational systems and real-time scans of files from external sources as files are downloaded, opened, or executed.',
+      envHints:{
+        cloud:'Cloud workload scanning: configure antivirus/EDR on cloud-hosted EC2 instances, VMs, and containers to perform both scheduled scans and real-time scanning. For serverless workloads, implement container image scanning and function code scanning in your CI/CD pipeline.',
+        msp:'Confirm your MSP\'s endpoint protection platform performs both scheduled periodic scans and real-time on-access scanning on all managed endpoints handling CUI. Request scan reports and confirm scan coverage is 100% of CUI-handling systems.'
+      }
+    },
     {id:'3.14.6', req:'Monitor organizational systems to detect attacks and indicators of potential attacks.',
       envHints:{
         cloud:'Cloud-native threat detection: AWS GuardDuty, Microsoft Defender for Cloud, or GCP Security Command Center fulfill this requirement for cloud environments. Confirm these services are enabled and that alerts are routed to a monitored destination.',
