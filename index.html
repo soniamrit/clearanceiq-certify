@@ -760,8 +760,8 @@ footer p{font-size:11px;color:#283848;}
     <!-- ClearanceIQ Attestation Acknowledgment Component -->
 <style>
   .ciq-attest-wrap {
-    background: rgba(0, 194, 203, 0.05);
-    border: 1px solid rgba(0, 194, 203, 0.22);
+    background: #0d1b2e;
+    border: 1px solid rgba(0, 194, 203, 0.45);
     border-radius: 12px;
     padding: 28px 32px;
     margin: 32px 0 24px;
@@ -788,7 +788,7 @@ footer p{font-size:11px;color:#283848;}
 
   .ciq-attest-subtitle {
     font-size: 12px;
-    color: #6a7a9a;
+    color: #a9b8d4;
     margin-top: 2px;
   }
 
@@ -818,9 +818,9 @@ footer p{font-size:11px;color:#283848;}
     width: 20px;
     height: 20px;
     min-width: 20px;
-    border: 2px solid rgba(0, 194, 203, 0.4);
+    border: 2px solid rgba(0, 194, 203, 0.75);
     border-radius: 5px;
-    background: rgba(0, 194, 203, 0.06);
+    background: rgba(0, 194, 203, 0.10);
     cursor: pointer;
     margin-top: 1px;
     position: relative;
@@ -852,7 +852,7 @@ footer p{font-size:11px;color:#283848;}
 
   .ciq-attest-label {
     font-size: 14px;
-    color: #c8d4e8;
+    color: #e2e9f5;
     line-height: 1.55;
     cursor: pointer;
     user-select: none;
@@ -884,7 +884,7 @@ footer p{font-size:11px;color:#283848;}
     padding: 10px 14px;
     margin-top: 16px;
     font-size: 13px;
-    color: #fca5a5;
+    color: #fecaca;
   }
 
   .ciq-attest-warning.ciq-visible {
@@ -903,7 +903,7 @@ footer p{font-size:11px;color:#283848;}
 
   .ciq-progress-text {
     font-size: 12px;
-    color: #4a5a7a;
+    color: #a9b8d4;
     letter-spacing: 0.04em;
   }
 
@@ -1040,8 +1040,9 @@ footer p{font-size:11px;color:#283848;}
 
     /* Lock / unlock every button tagged  data-ciq-submit */
     document.querySelectorAll('[data-ciq-submit]').forEach(function (btn) {
-      btn.disabled           = !done;
-      btn.style.opacity      = done ? '' : '0.4';
+      btn.removeAttribute('disabled');
+      btn.setAttribute('aria-disabled', done ? 'false' : 'true');
+      btn.style.opacity      = done ? '' : '0.6';
       btn.style.cursor       = done ? '' : 'not-allowed';
     });
   };
@@ -1054,12 +1055,21 @@ footer p{font-size:11px;color:#283848;}
       e.stopPropagation();
       document.getElementById('ciq-warn').classList.add('ciq-visible');
       document.getElementById('ciq-attestation-block')
-              .scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              .scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var n = ['ciq-chk-1','ciq-chk-2','ciq-chk-3'].filter(function (id) {
+        return document.getElementById(id).checked;
+      }).length;
+      if (window.ciqNotify) {
+        window.ciqNotify('Confirm all three attestation statements before continuing (' + n +
+          ' of 3 confirmed). The checkboxes are in the attestation box on this page.', 'error');
+      }
     }
   }, true);
 
-  /* Run once on load to set initial disabled state */
+  /* Run now, and again once the whole page exists: the gated buttons come after this script */
   window.ciqUpdateProgress();
+  document.addEventListener('DOMContentLoaded', window.ciqUpdateProgress);
+  window.addEventListener('load', window.ciqUpdateProgress);
 
 }());
 </script>
@@ -2015,7 +2025,45 @@ function updateProgress() {
 
 // ── SCREENS ─────────────────────────────────────────────────────────────────
 let _payInnerDefault = '';
-function showScreen(id) {
+// In-page notices. Native ciqNotify()/confirm() are silent in embedded and automated browsers.
+function ciqNotify(msg, kind, ms) {
+  try {
+    kind = kind || 'error';
+    let host = document.getElementById('ciq-toast');
+    if(!host) {
+      host = document.createElement('div');
+      host.id = 'ciq-toast';
+      host.setAttribute('role','alert');
+      host.setAttribute('aria-live','assertive');
+      host.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100000;width:min(92vw,560px);';
+      document.body.appendChild(host);
+    }
+    const colors = {error:'#DC2626', warn:'#D97706', success:'#059669', info:'#0099CC'};
+    const c = colors[kind] || colors.error;
+    host.innerHTML = '';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#0D1B2A;color:#F8FAFC;border:1px solid '+c+';border-left:6px solid '+c+';border-radius:10px;padding:14px 40px 14px 16px;font:14px/1.5 Inter,system-ui,sans-serif;white-space:pre-line;box-shadow:0 10px 30px rgba(0,0,0,.35);position:relative;cursor:pointer;';
+    box.textContent = msg;
+    const x = document.createElement('span');
+    x.textContent = '\u00d7';
+    x.style.cssText = 'position:absolute;top:8px;right:14px;font-size:20px;line-height:1;color:#CBD5E1;';
+    box.appendChild(x);
+    box.onclick = function(){ host.innerHTML=''; };
+    host.appendChild(box);
+    clearTimeout(ciqNotify._t);
+    ciqNotify._t = setTimeout(function(){ host.innerHTML=''; }, ms || 10000);
+  } catch(e) { console.warn(msg); }
+}
+window.ciqNotify = ciqNotify;
+
+// Local (not UTC) YYYY-MM-DD, so stamps never roll to tomorrow in the evening
+function localDateCode(d) {
+  const x = d ? new Date(d) : new Date();
+  const p = n => String(n).padStart(2,'0');
+  return x.getFullYear() + '-' + p(x.getMonth()+1) + '-' + p(x.getDate());
+}
+
+function showScreen(id, opts) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const el = document.getElementById(id);
   if(el) { el.style.display = ''; el.classList.add('active'); }
@@ -2025,7 +2073,23 @@ function showScreen(id) {
     const pi = document.querySelector('.pay-inner');
     if(pi) _payInnerDefault = pi.innerHTML;
   }
+  // Browser history: each screen is a history entry so Back steps through the flow
+  try {
+    if(!(opts && opts.fromPop) && el && !(history.state && history.state.screen === id)) {
+      history.pushState({screen:id}, '');
+    }
+  } catch(e) {}
 }
+try { history.replaceState({screen:'screen-intro'}, ''); } catch(e) {}
+window.addEventListener('popstate', function(e) {
+  const id = e.state && e.state.screen;
+  if(!id || !document.getElementById(id)) return;
+  if(id === 'screen-payment') {
+    const pi = document.querySelector('.pay-inner');
+    if(pi && _payInnerDefault) pi.innerHTML = _payInnerDefault;
+  }
+  showScreen(id, {fromPop:true});
+});
 function goBackToPaymentSelection() {
   const pi = document.querySelector('.pay-inner');
   if(pi && _payInnerDefault) pi.innerHTML = _payInnerDefault;
@@ -2037,7 +2101,7 @@ function startCertify() {
   const name = document.getElementById('co-name').value.trim();
   const email = document.getElementById('co-email').value.trim();
   const contact = document.getElementById('co-contact').value.trim();
-  if(!name || !email || !contact) { alert('Please fill in Company Name, Contact Name, and Email to begin.'); return; }
+  if(!name || !email || !contact) { ciqNotify('Please fill in Company Name, Contact Name, and Email to begin.'); return; }
   state.company = {
     name, email, contact,
     cage: document.getElementById('co-cage').value,
@@ -2065,7 +2129,7 @@ function scopeStep1Next() {
   const infra = document.getElementById('scope-infra').value;
   const boundaryDesc = document.getElementById('scope-boundary').value.trim();
   if(!sysName || !infra || !boundaryDesc) {
-    alert('Please fill in System Name, Infrastructure Type, and Boundary Description.');
+    ciqNotify('Please fill in System Name, Infrastructure Type, and Boundary Description.');
     return;
   }
   state.scope.sysName = sysName;
@@ -2485,12 +2549,12 @@ function showAuditPrep() {
 
 function scopeStep2Next() {
   if(state.scope.assets.length === 0) {
-    alert('Please add at least one asset to classify before continuing.');
+    ciqNotify('Please add at least one asset to classify before continuing.');
     return;
   }
   const uncat = state.scope.assets.filter(a=>!a.category);
   if(uncat.length > 0) {
-    alert('Please select a Table 4 category for all assets before continuing.');
+    ciqNotify('Please select a Table 4 category for all assets before continuing.');
     return;
   }
   autosave();
@@ -2509,37 +2573,33 @@ function scopeStep2Next() {
   showScreen('screen-scope-3');
 }
 
+let _scopeWarnSig = '';
 function completeScopeAndBegin() {
+  const warnings = [];
+  const adj = state.scope.cuiAdjudications || {};
   if(state.scope.cuiCategories.length === 0) {
-    if(!confirm('No CUI categories selected. Continue anyway?')) return;
-  }
-  // Validate adjudication records per 32 CFR §2002.52(f)
-  if(state.scope.cuiCategories.length > 0) {
-    const adj = state.scope.cuiAdjudications || {};
+    warnings.push('No CUI categories are selected.');
+  } else {
     const unadjudicated = state.scope.cuiCategories.filter(cat => !adj[cat] || !adj[cat].status);
-    if(unadjudicated.length > 0) {
-      const names = unadjudicated.map(c=>CUI_LABELS[c]||c).join(', ');
-      if(!confirm('Adjudication status not set for: ' + names + '.\n\nPer 32 CFR §2002.52(f), absent a formal determination these will be treated as CUI. Continue anyway?')) return;
-    }
-    // Warn on pending adjudications without acknowledgment
+    if(unadjudicated.length > 0) warnings.push('Adjudication status not set for: ' + unadjudicated.map(c=>CUI_LABELS[c]||c).join(', ') + '. Per 32 CFR \u00a72002.52(f), absent a formal determination these are treated as CUI.');
     const unacked = state.scope.cuiCategories.filter(cat => adj[cat]?.status==='pending' && !adj[cat]?.ack);
-    if(unacked.length > 0) {
-      const names = unacked.map(c=>CUI_LABELS[c]||c).join(', ');
-      if(!confirm('Pending adjudication acknowledgment missing for: ' + names + '. Please check the acknowledgment or continue.')) return;
-    }
-    // Warn on not-cui determinations missing rationale
+    if(unacked.length > 0) warnings.push('Pending adjudication acknowledgment missing for: ' + unacked.map(c=>CUI_LABELS[c]||c).join(', ') + '.');
     const noRationale = state.scope.cuiCategories.filter(cat => adj[cat]?.status==='not-cui' && !adj[cat]?.rationale);
-    if(noRationale.length > 0) {
-      const names = noRationale.map(c=>CUI_LABELS[c]||c).join(', ');
-      if(!confirm('Non-CUI determination rationale missing for: ' + names + '. Per 32 CFR §2002.14, rationale must be documented. Continue anyway?')) return;
-    }
+    if(noRationale.length > 0) warnings.push('Non-CUI determination rationale missing for: ' + noRationale.map(c=>CUI_LABELS[c]||c).join(', ') + '. Per 32 CFR \u00a72002.14, the rationale must be documented.');
   }
   if(state.scope.hasESP === 'yes') {
     const unauthorized = state.scope.esps.filter(e=>e.status==='none'||e.status==='');
-    if(unauthorized.length > 0 && !confirm(
-      unauthorized.length + ' ESP(s) may not be FedRAMP/CMMC authorized. Per 32 CFR §170.19(c)(2)(iv), unauthorized ESPs that touch CUI are a compliance risk. Continue anyway?'
-    )) return;
+    if(unauthorized.length > 0) warnings.push(unauthorized.length + ' ESP(s) may not be FedRAMP/CMMC authorized. Per 32 CFR \u00a7170.19(c)(2)(iv), unauthorized ESPs that touch CUI are a compliance risk.');
   }
+  if(warnings.length > 0) {
+    const sig = warnings.join('|');
+    if(_scopeWarnSig !== sig) {
+      _scopeWarnSig = sig;
+      ciqNotify('Please review before continuing:\n\u2022 ' + warnings.join('\n\u2022 ') + '\n\nSelect "Confirm Scope & Begin Assessment" again to continue anyway, or fix the items above first.', 'warn', 20000);
+      return;
+    }
+  }
+  _scopeWarnSig = '';
   state.scope.completed = true;
   autosave();
   buildDomainScreens();
@@ -3539,11 +3599,11 @@ function generateSubmissionPackage(paid) {
   const result = calculateSPRSAccurate();
   const c = state.company;
   const today = state.company?.date || new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  const dateCode = new Date().toISOString().split('T')[0];
+  const dateCode = localDateCode(state.company?.date);
 
   // Build complete package as printable HTML
   const pkgWindow = window.open('', '_blank');
-  if (!pkgWindow) { alert('Please allow popups to generate the submission package.'); return; }
+  if (!pkgWindow) { ciqNotify('Please allow popups to generate the submission package.'); return; }
 
   const sprsScore = result.score;
   const sprsColor = sprsScore >= 88 ? '#059669' : sprsScore >= 0 ? '#D97706' : '#DC2626';
@@ -3614,7 +3674,7 @@ td{padding:6px 10px;border-bottom:1px solid #E2E8F0;font-size:11px;vertical-alig
 <div style="font-size:10px;font-weight:bold;color:#0099CC;letter-spacing:2px;margin-bottom:4px;">CONTROLLED UNCLASSIFIED INFORMATION</div>
 <h1>CMMC Level 2 SPRS Submission Package</h1>
 <div style="font-size:14px;color:#64748B;">${c.name||'[Organization Name]'} · ${today}</div>
-<div style="font-size:11px;color:#94A3B8;margin-top:4px;">CAGE Code: ${c.cage||'[CAGE]'} · EIN: ${c.ein||'[EIN]'} · Generated by ClearanceIQ™</div>
+<div style="font-size:11px;color:#94A3B8;margin-top:4px;">CAGE Code: ${c.cage||'[CAGE]'}${c.ein ? ' · EIN: ' + c.ein : ''} · Generated by ClearanceIQ™</div>
 </div>
 
 <!-- DOCUMENT 1: SPRS SCORE WORKSHEET -->
@@ -3743,7 +3803,7 @@ I, ${c.contact||'[Affirming Official Name]'}, ${c.role||'Authorized Representati
 <ol style="font-size:12px;line-height:1.9;margin:12px 0 12px 20px;">
 <li>${c.name||'[Organization]'} has conducted a self-assessment of its information systems against all 110 security requirements of NIST SP 800-171 Revision 2 in accordance with the NIST SP 800-171 DoD Assessment Methodology.</li>
 <li>The SPRS score resulting from this assessment is <strong style="color:${sprsColor};">${sprsScore} out of 110</strong>, assessed on ${today}.</li>
-<li>A current System Security Plan (SSP) exists describing the organizational information systems and the implementation status of all 110 security requirements.</li>
+<li>The System Security Plan (SSP) summary included in this package (Document 3) describes the organizational information systems and records the implementation status of all 110 security requirements.</li>
 <li>${gaps.length > 0 ? `A Plan of Action & Milestones (POA&M) documents ${gaps.length} requirements not yet fully implemented, with projected completion dates.` : 'All 110 security requirements are fully implemented. No POA&M items remain open.'}</li>
 <li>This attestation is accurate and complete to the best of my knowledge and belief.</li>
 </ol>
@@ -4000,7 +4060,7 @@ function downloadProgress() {
   const a = document.createElement('a');
   a.href = url;
   const co = state.company.name ? state.company.name.replace(/[^a-zA-Z0-9]/g, '_') : 'progress';
-  a.download = 'ClearanceIQ_' + co + '_' + new Date().toISOString().split('T')[0] + '.json';
+  a.download = 'ClearanceIQ_' + co + '_' + localDateCode() + '.json';
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -4013,7 +4073,7 @@ function handleProgressFile(input) {
     try {
       const data = JSON.parse(ev.target.result);
       if (!data.company || !data.responses) {
-        alert('Invalid progress file. Please use a file exported from ClearanceIQ CERTIFY.');
+        ciqNotify('Invalid progress file. Please use a file exported from ClearanceIQ CERTIFY.');
         return;
       }
       state.company = data.company;
@@ -4027,9 +4087,9 @@ function handleProgressFile(input) {
       } else {
         showScopeWizard();
       }
-      alert('Progress restored! Resuming from where you left off.');
+      ciqNotify('Progress restored! Resuming from where you left off.','success');
     } catch(err) {
-      alert('Could not read progress file. Please try again.');
+      ciqNotify('Could not read progress file. Please try again.');
     }
   };
   reader.readAsText(file);
@@ -4101,7 +4161,7 @@ const PaymentGuard = (function() {
 // ── EXPORT FUNCTIONS ─────────────────────────────────────────────
 
 function buildExportData() {
-  const today = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const today = (state.company?.date ? new Date(state.company.date) : new Date()).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
   const rows = [];
 
   // Header row
@@ -4180,14 +4240,14 @@ function downloadCSV() {
   const a = document.createElement('a');
   a.href = url;
   const co = (state.company.name||'ClearanceIQ').replace(/[^a-zA-Z0-9]/g,'_');
-  a.download = `ClearanceIQ_${co}_${new Date().toISOString().split('T')[0]}.csv`;
+  a.download = `ClearanceIQ_${co}_${localDateCode()}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
 function downloadExcel() {
   if(typeof XLSX === 'undefined') {
-    alert('Excel export is loading — please try again in a moment.');
+    ciqNotify('Excel export is loading — please try again in a moment.');
     return;
   }
 
@@ -4240,7 +4300,7 @@ function downloadExcel() {
     ['',''],
     ['Company', state.company.name || ''],
     ['CAGE Code', state.company.cage || ''],
-    ['Assessment Date', new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})],
+    ['Assessment Date', state.company?.date || new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})],
     ['',''],
     ['SPRS Score', sprsResult.score],
     ['Score Range', '-203 to +110'],
@@ -4260,7 +4320,7 @@ function downloadExcel() {
   XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
 
   const co = (state.company.name||'ClearanceIQ').replace(/[^a-zA-Z0-9]/g,'_');
-  XLSX.writeFile(wb, `ClearanceIQ_${co}_${new Date().toISOString().split('T')[0]}.xlsx`);
+  XLSX.writeFile(wb, `ClearanceIQ_${co}_${localDateCode()}.xlsx`);
 }
 
 
@@ -4607,7 +4667,7 @@ function pgProceedToPayment() {
   const baseReturn=window.location.origin+window.location.pathname+'?mode=policies&pg_paid=1';
   const url=(pgState.selection==='all')?PG_STRIPE.all_14:PG_STRIPE.single;
   if(!url||url.startsWith('REPLACE')) {
-    alert('Payment links are being configured. Beta testers: use your beta code above. For assistance, email support@clearanceiq.io.');
+    ciqNotify('Payment links are being configured. Beta testers: use your beta code above. For assistance, email support@clearanceiq.io.');
     return;
   }
   window.location.href=url;
@@ -4658,7 +4718,7 @@ function pgGenerateAndDownload() {
   const html=pgBuildFullHTML(c,pols);
   const win=window.open('','_blank');
   if(!win) {
-    alert('Please allow pop-ups for this site to generate your policy documents.\n\nIn Chrome: click the pop-up blocked icon in the address bar → Always allow pop-ups from this site.');
+    ciqNotify('Please allow pop-ups for this site to generate your policy documents.\n\nIn Chrome: click the pop-up blocked icon in the address bar → Always allow pop-ups from this site.');
     return;
   }
   win.document.write(html);
@@ -5040,7 +5100,7 @@ function pgPolicyContent(id, co, contact) {
 </ul>
 <h3>3.3 Incident Detection and Response (§3.6.1, §3.6.2)</h3>
 <ul>
-<li>All personnel shall immediately report suspected security incidents to [INSERT INCIDENT HOTLINE / EMAIL, e.g., security@${co.toLowerCase().replace(/[^a-z0-9]/g,'')}.com] or by calling the ISSO directly.</li>
+<li>All personnel shall immediately report suspected security incidents to the ISSO or any member of the Incident Response Team (IRT), by phone or email, without waiting for management approval.</li>
 <li>The IRT shall initiate response within 2 hours of a report for high-severity incidents (data breach, ransomware, confirmed intrusion) and within 24 hours for medium/low-severity events.</li>
 <li>Containment actions shall be taken as quickly as possible to limit the scope and impact of the incident while preserving evidence for investigation.</li>
 <li>All incidents shall be logged in the incident tracking system with timelines, actions taken, and personnel involved.</li>
