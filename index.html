@@ -2455,9 +2455,13 @@ const AUDIT_GROUPS = [
   { id:8, label:'Periodic Review & Training', tier:'medium',
     controls:['3.1.22','3.2.1','3.2.3','3.3.3','3.3.6','3.4.3','3.4.4','3.4.5','3.5.5','3.6.2','3.6.3','3.7.1','3.11.1','3.11.2','3.14.1'] },
   { id:9, label:'Policies & Procedures', tier:'standard',
-    controls:['3.6.1','3.7.3','3.12.4'] },
+    controls:['3.6.1','3.12.4'],
+    note:'3.7.3 (maintenance equipment) is also a Policies & Procedures item for assessors; it is listed once, under Physical / Logical Scope.' },
   { id:10, label:'Malware Prevention & Monitoring', tier:'standard',
-    controls:['3.11.3','3.12.1','3.12.2','3.12.3','3.13.1'] }
+    controls:['3.11.3','3.12.1','3.12.2','3.12.3','3.13.1'] },
+  { id:11, label:'Additional Controls (outside the assessor focus groups)', tier:'standard',
+    controls:['3.1.15','3.3.5','3.5.9','3.8.3','3.10.3','3.13.13','3.13.14','3.13.15','3.13.16','3.14.2','3.14.3','3.14.4','3.14.5','3.14.6','3.14.7'],
+    note:'The assessor focus groups cover 95 of the 110 requirements. These remaining 15 are still assessed, so they are listed here to keep this view complete.' }
 ];
 
 // Build a lookup: controlId → {groupLabel, tier}
@@ -2532,6 +2536,7 @@ function showAuditPrep() {
         <div style="height:4px;background:#E2E8F0;border-radius:2px;margin-bottom:8px;overflow:hidden;">
           <div style="height:100%;width:${pct}%;background:${pct===100?'var(--green)':pct>=60?'var(--amber)':'var(--red)'};border-radius:2px;transition:width .4s;"></div>
         </div>
+        ${g.note ? `<div style="font-size:11px;color:var(--slate);line-height:1.5;margin-bottom:6px;">${g.note}</div>` : ''}
         ${ctrlData.map(c => {
           const sc = statusClasses[c.status] || 'apm-ctrl-nr';
           const sl = statusLabels[c.status] || 'Not Reviewed';
@@ -3205,11 +3210,13 @@ function buildPoliciesDoc() {
 
   // Determine which domains had gaps from the assessment
   const gapDomains = new Set();
+  let gapNI = 0, gapPartial = 0;
   if (state.responses) {
     Object.entries(state.responses).forEach(([id, r]) => {
-      if (r.status === 'not_implemented' || r.status === 'partial') {
-        const prefix = id.split('.')[0];
-        gapDomains.add(prefix.toUpperCase());
+      if (r.status === 'not-implemented' || r.status === 'partial') {
+        const fam = familyOfControl(id);
+        if (fam) gapDomains.add(fam);
+        if (r.status === 'not-implemented') gapNI++; else gapPartial++;
       }
     });
   }
@@ -3233,7 +3240,7 @@ function buildPoliciesDoc() {
 
   const gapNote = gapDomains.size > 0
     ? `<div style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#78350F;">
-        <strong>⚠ ${gapDomains.size} domain(s) with assessment gaps:</strong> Policies in those domains include remediation language and reference your POA&M. This is correct and expected — it shows auditors you have documented awareness of the gaps and a plan to close them.
+        <strong>⚠ ${gapNI} not implemented and ${gapPartial} partial requirement${(gapNI+gapPartial)!==1?'s':''} across ${gapDomains.size} of 14 control families (${[...gapDomains].sort().join(', ')}):</strong> The policy for each of those families opens with a current-status box that lists your open items and their POA&M target dates. The policy statements themselves set the required practice. This is expected — it shows auditors you have documented awareness of the gaps and a plan to close them.
        </div>`
     : `<div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#065F46;">
         ✅ No gaps detected — all 14 policies generate as fully-implemented attestations.
@@ -3270,7 +3277,7 @@ function buildPoliciesDoc() {
       <div style="margin-top:28px;background:#F0F4FF;border:1px solid #C7D2FE;border-radius:10px;padding:20px;">
         <div style="font-size:13px;font-weight:700;color:#3730A3;margin-bottom:8px;">📬 How You Receive Your Policies</div>
         <div style="font-size:13px;color:#374151;line-height:1.7;">
-          Each policy is generated from your assessment data and pre-populated with <strong>${co}</strong>'s control implementations, gap language, and POA&M references.
+          Each policy is a template customized with <strong>${co}</strong>'s details, and opens with a status box generated from your assessment that lists that family's open items and POA&M target dates.
           Your full policy package will be delivered to <strong>${c.email || 'your registered email'}</strong> within <strong>2 business hours</strong> as a branded, signable PDF set — 14 documents ready for your compliance binder.
         </div>
         <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
@@ -3535,6 +3542,50 @@ const SPRS_WEIGHTS = {
   // All remaining controls = 1 point (default — not listed here)
 };
 
+// NIST SP 800-171 requirement number (3.N.x) -> family code
+const FAMILY_BY_SECTION = {1:'AC',2:'AT',3:'AU',4:'CM',5:'IA',6:'IR',7:'MA',8:'MP',9:'PS',10:'PE',11:'RA',12:'CA',13:'SC',14:'SI'};
+function familyOfControl(id) { return FAMILY_BY_SECTION[parseInt(String(id).split('.')[1], 10)] || ''; }
+
+// POA&M target date for an open item: 90 / 120 / 180 days from the assessment date by SPRS weight
+function poamTargetDate(id, status) {
+  const w = getControlWeight(id, status);
+  const base = (state.company && state.company.date) ? new Date(state.company.date) : new Date();
+  const t = new Date(base);
+  t.setDate(t.getDate() + (w >= 5 ? 90 : w >= 3 ? 120 : 180));
+  return t;
+}
+function fmtShortDate(d) { return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
+
+// Open items (Partial / Not Implemented / Not Reviewed) for one policy family, from the assessment
+function familyGapItems(fam) {
+  const out = [];
+  DOMAINS.forEach(d => d.controls.forEach(c => {
+    if (familyOfControl(c.id) !== fam) return;
+    const s = (state.responses[c.id] || {}).status || 'not-reviewed';
+    if (s === 'partial' || s === 'not-implemented' || s === 'not-reviewed') out.push({id:c.id, req:c.req, status:s, target:poamTargetDate(c.id, s)});
+  }));
+  return out;
+}
+function familyControlCount(fam) {
+  let n = 0; DOMAINS.forEach(d => d.controls.forEach(c => { if (familyOfControl(c.id) === fam) n++; })); return n;
+}
+
+// Assessment-derived status box shown at the top of every generated policy
+function policyStatusBox(fam) {
+  const total = familyControlCount(fam);
+  const gaps = familyGapItems(fam);
+  const date = (state.company && state.company.date) || '';
+  if (!total) return '';
+  if (!gaps.length) {
+    return `<div style="border:1.5px solid #6EE7B7;background:#ECFDF5;border-radius:6px;padding:9px 12px;margin:0 0 14px;font-size:9.5pt;color:#065F46;line-height:1.5;"><strong>Current implementation status${date?' (assessment of '+date+')':''}:</strong> all ${total} requirements in this family were assessed as Implemented or Not Applicable.</div>`;
+  }
+  const lab = {partial:'Partial','not-implemented':'NOT IMPLEMENTED','not-reviewed':'Not reviewed'};
+  const rows = gaps.map(g => `<tr><td style="padding:3px 6px;font-weight:700;white-space:nowrap;">${g.id}</td><td style="padding:3px 6px;">${escHtml(g.req)}</td><td style="padding:3px 6px;white-space:nowrap;font-weight:700;color:${g.status==='partial'?'#B45309':'#B91C1C'};">${lab[g.status]}</td><td style="padding:3px 6px;white-space:nowrap;">${fmtShortDate(g.target)}</td></tr>`).join('');
+  return `<div style="border:1.5px solid #FCD34D;background:#FFFBEB;border-radius:6px;padding:9px 12px;margin:0 0 14px;font-size:9.5pt;color:#78350F;line-height:1.5;">
+<strong>Current implementation status${date?' (assessment of '+date+')':''}:</strong> ${gaps.length} of ${total} requirements in this family are not yet fully implemented. The policy statements below set the <em>required</em> practice; for the items listed here, current practice does not yet meet that requirement and remediation is tracked on the POA&amp;M with the target dates shown.
+<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:9pt;"><tr style="text-align:left;border-bottom:1px solid #FCD34D;"><th style="padding:3px 6px;">Req.</th><th style="padding:3px 6px;">Requirement</th><th style="padding:3px 6px;">Status</th><th style="padding:3px 6px;">POA&amp;M target</th></tr>${rows}</table></div>`;
+}
+
 function getControlWeight(ctrlId, status) {
   const weight = SPRS_WEIGHTS[ctrlId];
   if (weight === 0) return 0; // SSP gate
@@ -3766,7 +3817,7 @@ This is a summary SSP. Organizations must maintain a full SSP per NIST SP 800-17
 <tr><td>System Name</td><td>${c.name||'[Org]'} Information System</td></tr>
 <tr><td>Assessment Date</td><td>${today}</td></tr>
 <tr><td>SPRS Score</td><td style="font-weight:bold;color:${sprsColor};">${sprsScore}/110</td></tr>
-<tr><td>Date Score of 110 Expected</td><td>[Complete POA&M to determine]</td></tr>
+<tr><td>Date Score of 110 Expected</td><td>${gaps.length === 0 ? 'Not applicable — no open POA&M items' : fmtShortDate(new Date(Math.max(...gaps.map(id => poamTargetDate(id, getResp(id).status || 'not-reviewed').getTime()))))+' (latest POA&M target date)'}</td></tr>
 </table>
 
 <h3>Control Implementation Summary by Domain</h3>
@@ -4874,6 +4925,7 @@ function pgBuildPolicyPage(p, num, total, co, cage, contact, address, today, pol
     <tr><td>Applies To</td><td>All personnel accessing CUI or CUI systems</td><td>Authorized By</td><td>${contact}</td></tr>
     <tr><td>NIST Reference</td><td>SP 800-171 Rev 2 ${p.nist}</td><td>DFARS Reference</td><td>252.204-7012</td></tr>
   </table>
+  ${policyStatusBox(p.id)}
   ${content}
   <div class="sig-block">
     <div><div class="sig-line">Authorized Official Signature</div></div>
@@ -5064,27 +5116,30 @@ function pgPolicyContent(id, co, contact) {
 <h2>2. Scope</h2>
 <p>This policy applies to all ${co} employees, contractors, vendors, and system processes that require access to CUI systems. It covers user accounts, service accounts, privileged accounts, and all authentication mechanisms used to access CUI environments.</p>
 <h2>3. Policy Requirements</h2>
-<h3>3.1 Unique Identification (§3.5.1)</h3>
+<h3>3.1 Unique Identification and Authentication (§3.5.1, §3.5.2)</h3>
 <ul>
+<li>Users, processes acting on behalf of users, and devices shall be authenticated before they are allowed access to any system containing CUI.</li>
 <li>All users accessing CUI systems shall be assigned a unique, individual account identifier. Shared or generic accounts are prohibited for systems containing CUI.</li>
 <li>System and service accounts shall be individually identified, assigned to a specific system or function, and inventoried by the ISSO.</li>
 <li>Guest and anonymous access to CUI systems is prohibited.</li>
 </ul>
-<h3>3.2 Password Requirements (§3.5.7, §3.5.8)</h3>
+<h3>3.2 Password Requirements (§3.5.7–§3.5.11)</h3>
 <ul>
 <li>Passwords for CUI systems shall be a minimum of 12 characters and require a combination of upper and lowercase letters, numbers, and special characters.</li>
 <li>Passwords shall not contain the user's name, username, or common dictionary words. ${co} may implement a password complexity checker to enforce this requirement.</li>
 <li>Passwords shall be changed at least every 90 days for standard accounts and every 60 days for privileged accounts. Password history shall prevent reuse of the last 12 passwords.</li>
 <li>Temporary passwords issued to new users or during password resets shall expire upon first use.</li>
+<li>Password entry fields and other authentication prompts shall obscure typed characters and any other feedback of authentication information.</li>
 <li>${co} shall prohibit transmission of unencrypted passwords. All password management interfaces shall use encrypted connections (TLS 1.2+).</li>
 </ul>
-<h3>3.3 Multi-Factor Authentication (§3.5.3)</h3>
+<h3>3.3 Multi-Factor Authentication (§3.5.3, §3.5.4)</h3>
 <ul>
 <li>Multi-factor authentication (MFA) is required for: all remote access to CUI systems, all privileged account logins, and all access to cloud-hosted CUI environments.</li>
+<li>Network authentication to CUI systems shall use replay-resistant mechanisms (for example, TLS-protected challenge-response, Kerberos, or time-based one-time codes) so that captured authentication traffic cannot be reused.</li>
 <li>Acceptable MFA methods include: hardware tokens (FIPS 140-2 validated preferred), authenticator apps (TOTP), PIV/CAC smart cards, or biometrics combined with a PIN or password.</li>
 <li>SMS-based one-time codes may be used as a temporary measure but shall be replaced with a stronger MFA method within 12 months of this policy's effective date.</li>
 </ul>
-<h3>3.4 Authenticator Management (§3.5.4–§3.5.7)</h3>
+<h3>3.4 Authenticator and Identifier Management (§3.5.5, §3.5.6)</h3>
 <ul>
 <li>Authenticators (passwords, tokens) shall be changed immediately upon evidence of compromise.</li>
 <li>Default authenticators supplied by hardware or software vendors shall be changed prior to deploying any system containing CUI.</li>
