@@ -4226,26 +4226,36 @@ function buildExportData() {
     domain.controls.forEach(ctrl => {
       const resp = getResp(ctrl.id);
       const status = resp.status || 'not-reviewed';
-      const w = SPRS_WEIGHTS[ctrl.id] || 1;
+      // Same weights and rules as the SPRS score itself (DoD Assessment Methodology):
+      // a requirement that is not fully implemented loses its full weight; only 3.5.3 (MFA)
+      // and 3.13.11 (FIPS) allow partial credit; 3.12.4 is the SSP gate.
+      const rawW = SPRS_WEIGHTS[ctrl.id];
+      const isGate = ctrl.id === '3.12.4';
+      const isSpecial = typeof rawW === 'string';
+      const ded = getControlWeight(ctrl.id, status);               // points lost at this status
+      const w = isGate ? 'Gate' : (isSpecial ? getControlWeight(ctrl.id, 'not-implemented') : (rawW || 1)); // maximum weight
 
       // Calculate point impact
       let impact = '';
       if(status === 'implemented' || status === 'not-applicable') {
         impact = '0 (no deduction)';
+      } else if(isGate) {
+        impact = 'SSP required: no score can be submitted to SPRS without a completed System Security Plan';
       } else if(status === 'partial') {
-        impact = `-${Math.ceil(w/2)} (partial deduction)`;
+        impact = isSpecial ? `-${ded} (partial credit allowed for this requirement)`
+                           : `-${ded} (partially implemented counts as not implemented)`;
       } else if(status === 'not-implemented') {
-        impact = `-${w} (full deduction)`;
+        impact = `-${ded} (full deduction)`;
       } else {
-        impact = 'Not reviewed';
+        impact = `-${ded} (not reviewed, counted as not implemented)`;
       }
 
-      // Target date for POA&M items (anchored to assessment date)
+      // Target date for POA&M items (anchored to assessment date; same rule as the POA&M)
       let targetDate = '';
       if(status === 'partial' || status === 'not-implemented') {
         const baseDate = state.company?.date ? new Date(state.company.date) : new Date();
         const t = new Date(baseDate);
-        t.setDate(t.getDate() + (w >= 5 ? 90 : w >= 3 ? 120 : 180));
+        t.setDate(t.getDate() + (ded >= 5 ? 90 : ded >= 3 ? 120 : 180));
         targetDate = t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
       }
 
