@@ -384,6 +384,10 @@ footer p{font-size:11px;color:#283848;}
           <input class="form-input" id="co-cage" placeholder="e.g. 1ABC2"/>
         </div>
         <div class="form-group">
+          <label>EIN / Tax ID (if known)</label>
+          <input class="form-input" id="co-ein" placeholder="e.g. 12-3456789"/>
+        </div>
+        <div class="form-group">
           <label>Primary Contact Name *</label>
           <input class="form-input" id="co-contact" placeholder="Your Name"/>
         </div>
@@ -1189,7 +1193,7 @@ footer p{font-size:11px;color:#283848;}
                 <div style="font-size:11px;color:var(--slate);margin-top:1px;">Complete NIST SP 800-171 policy suite</div>
               </div>
             </div>
-            <div style="margin-top:7px;font-size:11px;color:#059669;font-weight:600;padding-left:26px;">✓ Save $1,200 vs. individual pricing</div>
+            <div style="margin-top:7px;font-size:11px;color:#059669;font-weight:600;padding-left:26px;">✓ Save ~$4,387 vs. individual pricing</div>
           </div>
 
           <!-- Individual -->
@@ -1348,12 +1352,30 @@ const BETA_CODES = [
 
 function checkPromoCode(val) {
   const msg = document.getElementById('promo-msg');
+  const btn = document.getElementById('pf-submit-btn');
   if (!msg) return;
-  if (!val) { msg.textContent = ''; return; }
+  if (!val) {
+    msg.textContent = '';
+    if (btn) { btn.textContent = btn.dataset.defaultLabel || btn.textContent; btn.style.background = '#7C3AED'; }
+    return;
+  }
   if (isBetaCode(val)) {
     msg.innerHTML = '<span style="color:#059669;font-weight:700;">✓ Valid beta code — documents will be unlocked at no charge</span>';
+    if (btn) {
+      if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent.trim();
+      btn.textContent = 'Unlock Access — $0 / Free →';
+      btn.style.background = '#059669';
+      btn.onmouseover = () => btn.style.background = '#047857';
+      btn.onmouseout  = () => btn.style.background = '#059669';
+    }
   } else {
     msg.innerHTML = '<span style="color:#94A3B8;">Enter your assigned beta code exactly as provided</span>';
+    if (btn && btn.dataset.defaultLabel) {
+      btn.textContent = btn.dataset.defaultLabel;
+      btn.style.background = '#7C3AED';
+      btn.onmouseover = () => btn.style.background = '#6D28D9';
+      btn.onmouseout  = () => btn.style.background = '#7C3AED';
+    }
   }
 }
 
@@ -2008,6 +2030,7 @@ function startCertify() {
   state.company = {
     name, email, contact,
     cage: document.getElementById('co-cage').value,
+    ein:  document.getElementById('co-ein').value,
     role: document.getElementById('co-role').value,
     size: document.getElementById('co-size').value,
     contract: document.getElementById('co-contract').value,
@@ -2970,7 +2993,7 @@ function showPaymentForm(tier, tierLabel) {
           ✓ No payment information collected here · Our team contacts you to process payment securely · Documents delivered within 2 business hours of payment
         </div>
 
-        <button onclick="submitPaymentForm('${tier}','${tierLabel}')"
+        <button id="pf-submit-btn" onclick="submitPaymentForm('${tier}','${tierLabel}')"
           style="width:100%;padding:16px;background:#7C3AED;color:white;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;"
           onmouseover="this.style.background='#6D28D9'" onmouseout="this.style.background='#7C3AED'">
           Request ${tierLabel} →
@@ -3090,7 +3113,7 @@ function switchDoc(doc) {
 function buildPoliciesDoc() {
   const c = state.company;
   const co = c.name || 'Your Organization';
-  const today = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const today = state.company?.date || new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 
   const POLICIES = [
     { id:'AC', name:'Access Control Policy',                    nist:'3.1.x',  desc:'User access, least privilege, remote access, CUI flow control' },
@@ -3210,12 +3233,13 @@ function requestPolicyDelivery() {
 
 function buildSSPDoc() {
   const c = state.company;
-  const today = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const today = state.company?.date || new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const allControls = QUESTIONS_FLAT;
   const impl = allControls.filter(ct => state.responses[ct.id]?.status === 'implemented').length;
   const part = allControls.filter(ct => state.responses[ct.id]?.status === 'partial').length;
   const none = allControls.filter(ct => !state.responses[ct.id]?.status || state.responses[ct.id]?.status === 'not-implemented').length;
-  const sprs = Math.max(-203, Math.min(110, Math.round(110 - (none + part*0.5) / allControls.length * 313)));
+  const sprsResult = calculateSPRSAccurate();
+  const sprs = sprsResult.score;
 
   const domainNames = {
     '3.1':'Access Control','3.2':'Awareness & Training','3.3':'Audit & Accountability',
@@ -3356,7 +3380,7 @@ function buildSSPDoc() {
 
 function buildPOAMDoc() {
   const c = state.company;
-  const today = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const today = state.company?.date || new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const allControls = QUESTIONS_FLAT;
   const gaps = allControls.filter(ct => {
     const s = state.responses[ct.id]?.status;
@@ -3496,7 +3520,7 @@ function generateSubmissionPackage(paid) {
   }
   const result = calculateSPRSAccurate();
   const c = state.company;
-  const today = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const today = state.company?.date || new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const dateCode = new Date().toISOString().split('T')[0];
 
   // Build complete package as printable HTML
@@ -3913,6 +3937,7 @@ function restoreProgress() {
   const fields = {
     'co-name': state.company.name,
     'co-cage': state.company.cage,
+    'co-ein':  state.company.ein,
     'co-contact': state.company.contact,
     'co-email': state.company.email,
     'co-role': state.company.role,
