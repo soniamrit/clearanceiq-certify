@@ -643,7 +643,7 @@ footer p{font-size:11px;color:#283848;}
                 ✓ All 14 NIST SP 800-171 policy templates<br/>
                 ✓ SPRS Score Worksheet &amp; Affirming Official Letter<br/>
                 ✓ Expert practitioner review (48hr turnaround)<br/>
-                ✓ .docx + .pdf — yours to keep forever
+                ✓ Print-ready PDF package — yours to keep forever
               </div>
             </div>
             <div style="background:#E0F7FD;border:1px solid #BAE6FD;border-radius:6px;padding:8px;margin-bottom:14px;font-size:11px;color:#0D4F6B;">
@@ -2014,11 +2014,22 @@ function updateProgress() {
 }
 
 // ── SCREENS ─────────────────────────────────────────────────────────────────
+let _payInnerDefault = '';
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const el = document.getElementById(id);
   if(el) { el.style.display = ''; el.classList.add('active'); }
   window.scrollTo({top:0,behavior:'smooth'});
+  // Capture initial pay-inner on first visit to screen-payment
+  if(id === 'screen-payment' && !_payInnerDefault) {
+    const pi = document.querySelector('.pay-inner');
+    if(pi) _payInnerDefault = pi.innerHTML;
+  }
+}
+function goBackToPaymentSelection() {
+  const pi = document.querySelector('.pay-inner');
+  if(pi && _payInnerDefault) pi.innerHTML = _payInnerDefault;
+  showScreen('screen-payment');
 }
 
 // ── START ────────────────────────────────────────────────────────────────────
@@ -2998,7 +3009,7 @@ function showPaymentForm(tier, tierLabel) {
           onmouseover="this.style.background='#6D28D9'" onmouseout="this.style.background='#7C3AED'">
           Request ${tierLabel} →
         </button>
-        <button onclick="showScreen('screen-payment')"
+        <button onclick="goBackToPaymentSelection()"
           style="width:100%;padding:12px;background:transparent;color:#64748B;border:1px solid #E2E8F0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;margin-top:10px;">
           ← Change package
         </button>
@@ -4969,7 +4980,7 @@ function pgPolicyContent(id, co, contact) {
 <li>System and service accounts shall be individually identified, assigned to a specific system or function, and inventoried by the ISSO.</li>
 <li>Guest and anonymous access to CUI systems is prohibited.</li>
 </ul>
-<h3>3.2 Password Requirements (§3.5.2, §3.5.3)</h3>
+<h3>3.2 Password Requirements (§3.5.7, §3.5.8)</h3>
 <ul>
 <li>Passwords for CUI systems shall be a minimum of 12 characters and require a combination of upper and lowercase letters, numbers, and special characters.</li>
 <li>Passwords shall not contain the user's name, username, or common dictionary words. ${co} may implement a password complexity checker to enforce this requirement.</li>
@@ -4981,7 +4992,7 @@ function pgPolicyContent(id, co, contact) {
 <ul>
 <li>Multi-factor authentication (MFA) is required for: all remote access to CUI systems, all privileged account logins, and all access to cloud-hosted CUI environments.</li>
 <li>Acceptable MFA methods include: hardware tokens (FIPS 140-2 validated preferred), authenticator apps (TOTP), PIV/CAC smart cards, or biometrics combined with a PIN or password.</li>
-<li>SMS-based one-time codes may be used as a temporary measure but shall be replaced with a stronger MFA method within [INSERT TIMELINE] months.</li>
+<li>SMS-based one-time codes may be used as a temporary measure but shall be replaced with a stronger MFA method within 12 months of this policy's effective date.</li>
 </ul>
 <h3>3.4 Authenticator Management (§3.5.4–§3.5.7)</h3>
 <ul>
